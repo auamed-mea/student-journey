@@ -4,1067 +4,548 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Your Medical Journey - AUA</title>
-
-   <!-- Fonts -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
-
-   <!-- jQuery -->
    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-   <!-- Owl Carousel -->
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
 
    <style>
-      /* ===========================
-         CSS VARIABLES
-      =========================== */
       :root {
          --primary-blue: #007cba;
          --primary-blue-dark: #0170b9;
-         --text-dark: #3a3a3a;
+         --text-dark: #1a1f2e;
          --text-gray: #4b4f58;
          --text-light-gray: #747474;
          --bg-light: #f2f5f7;
          --bg-white: #ffffff;
          --max-width: 1143px;
       }
-
-      /* ===========================
-         RESET & BASE STYLES
-      =========================== */
-      * {
-         box-sizing: border-box;
-      }
-
-      html {
-         scroll-behavior: smooth;
-      }
-
-      body {
-         margin: 0;
-         padding: 0;
-         font-family: 'Montserrat', sans-serif;
-         background-color: #ffffff;
-         color: var(--text-dark);
-         line-height: 1.5;
-      }
-
-      h1, h2, h3, h4, h5, h6, p {
-         margin: 0;
-      }
-
-      a {
-         text-decoration: none;
-         color: inherit;
-      }
-
-      ul {
-         list-style: none;
-         padding: 0;
-         margin: 0;
-      }
-
-      img {
-         display: block;
-      }
-
-      /* ===========================
-         IMAGE HOVER & ZOOM EFFECTS
-      =========================== */
-      .image-zoom-wrapper {
-         overflow: hidden;
-         position: relative;
-      }
-
-      .image-zoom-wrapper img {
-         transition: transform 0.5s ease, filter 0.3s ease;
-         will-change: transform;
-      }
-
-      .image-zoom-wrapper:hover img {
-         transform: scale(1.1);
-      }
-
-      .zoom-on-scroll {
-         transform: scale(0.95);
-         opacity: 0.8;
-         transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
-                     opacity 0.8s ease;
-      }
-
-      .zoom-on-scroll.in-view {
-         transform: scale(1);
-         opacity: 1;
-      }
-
-      .stat-card {
-         transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .stat-card:hover {
-         transform: translateY(-4px);
-         box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
-      }
-
-      /* ===========================
-         UTILITY CLASSES
-      =========================== */
-      .container {
-         max-width: var(--max-width);
-         margin: 0 auto;
-         padding: 0 20px;
-      }
-
-      .text-blue {
-         color: var(--primary-blue-dark);
-      }
-
-      .btn {
-         display: inline-flex;
-         align-items: center;
-         justify-content: center;
-         padding: 12px 24px;
-         border-radius: 8px;
-         font-weight: 600;
-         cursor: pointer;
-         transition: all 0.3s ease;
-         position: relative;
-         overflow: hidden;
-         border: none;
-      }
-
-      .btn::before {
-         content: '';
-         position: absolute;
-         top: 50%;
-         left: 50%;
-         width: 0;
-         height: 0;
-         border-radius: 50%;
-         background: rgba(255, 255, 255, 0.2);
-         transform: translate(-50%, -50%);
-         transition: width 0.6s, height 0.6s;
-      }
-
-      .btn:hover::before {
-         width: 300px;
-         height: 300px;
-      }
-
-      .btn-primary {
-         background-color: var(--primary-blue-dark);
-         color: white;
-         box-shadow: 0 4px 15px rgba(1, 112, 185, 0.3);
-      }
-
-      .btn-primary:hover {
-         background-color: var(--primary-blue);
-         transform: translateY(-2px);
-         box-shadow: 0 6px 20px rgba(1, 112, 185, 0.4);
-      }
-
-      .btn-outline {
-         background-color: white;
-         color: var(--primary-blue-dark);
-         border: 2px solid var(--primary-blue-dark);
-      }
-
-      .btn-outline:hover {
-         background-color: var(--primary-blue-dark);
-         color: white;
-         transform: translateY(-2px);
-         box-shadow: 0 4px 15px rgba(1, 112, 185, 0.3);
-      }
-
-      .btn-sm {
-         width: 100%;
-         padding: 8px;
-      }
-
-      .section-title {
-         font-size: 32px;
-         font-weight: 700;
-         color: var(--text-dark);
-         margin-bottom: 16px;
-      }
-
-      .section-subtitle {
-         font-size: 18px;
-         color: var(--text-gray);
-         line-height: 1.6;
-      }
-
-      /* ===========================
-         HEADER
-      =========================== */
-      .site-header {
-         background-color: #fff;
-         padding: 16px 0;
-         border-bottom: 1px solid #e5e7eb;
-      }
-
-      .header-container {
-         display: flex;
-         justify-content: space-between;
-         align-items: center;
-      }
-
-      .logo-img {
-         height: 54px;
-         width: auto;
-      }
-
-      .header-contact {
-         display: flex;
-         align-items: center;
-         gap: 24px;
-         margin-right: 16px;
-      }
-
-      .header-contact-item {
-         display: flex;
-         align-items: center;
-         gap: 6px;
-         font-size: 14px;
-         color: var(--text-gray);
-      }
-
-      .header-contact-item i {
-         color: var(--primary-blue-dark);
-         font-size: 18px;
-      }
-
-      .header-right {
-         display: flex;
-         align-items: center;
-      }
-
-      .header-btn {
-         padding: 8px 16px;
-         font-size: 14px;
-         border-width: 1px;
-      }
-
-      /* ===========================
-         HERO SECTION
-      =========================== */
-      #hero {
-         padding: 64px 0;
-         background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
-         color: white;
-         position: relative;
-         overflow: hidden;
-      }
-
-      #hero::before {
-         content: '';
-         position: absolute;
-         top: 0;
-         left: 0;
-         right: 0;
-         bottom: 0;
-         background: 
-            radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-            radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
-      }
-
-      .hero-container {
-         position: relative;
-         z-index: 1;
-      }
-
-      .hero-badge {
-         display: inline-block;
-         background-color: rgba(255, 255, 255, 0.2);
-         color: white;
-         padding: 4px 12px;
-         border-radius: 20px;
-         font-size: 14px;
-         font-weight: 600;
-         margin-bottom: 16px;
-      }
-
-      .hero-title {
-         font-size: 48px;
-         font-weight: 700;
-         line-height: 1.2;
-         margin-bottom: 24px;
-         color: white;
-      }
-
-      .hero-description {
-         font-size: 18px;
-         margin-bottom: 32px;
-         opacity: 0.95;
-      }
-
-      .hero-actions {
-         display: flex;
-         gap: 12px;
-         margin-bottom: 48px;
-      }
-
-      .hero-actions .btn-primary {
-         background-color: white;
-         color: var(--primary-blue-dark);
-      }
-
-      .hero-actions .btn-primary:hover {
-         background-color: rgba(255, 255, 255, 0.9);
-      }
-
-      .scroll-indicator {
-         text-align: center;
-         margin-top: 32px;
-         cursor: pointer;
-         animation: bounce 2s ease-in-out infinite;
-      }
-
-      @keyframes bounce {
-         0%, 100% { transform: translateY(0); }
-         50% { transform: translateY(10px); }
-      }
-
-      .scroll-indicator i {
-         font-size: 32px;
-         opacity: 0.8;
-      }
-
-      /* ===========================
-         TIMELINE SECTION
-      =========================== */
-      #journey-timeline {
-         padding: 64px 0;
-         background-color: #f5f5f5;
-      }
-
-      .timeline-container {
-         margin-top: 48px;
-         display: flex;
-         flex-direction: column;
-         gap: 16px;
-      }
-
-      .timeline-item {
-         background-color: #fff;
-         border: 1px solid #e5e7eb;
-         border-radius: 10px;
-         padding: 24px;
-         box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
-         transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .timeline-item:hover {
-         transform: translateX(5px);
-         box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
-      }
-
-      .timeline-item input {
-         display: none;
-      }
-
-      .timeline-header {
-         display: flex;
-         align-items: center;
-         gap: 16px;
-         cursor: pointer;
-      }
-
-      .timeline-number {
-         width: 48px;
-         height: 48px;
-         background-color: var(--primary-blue-dark);
-         color: white;
-         border-radius: 50%;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         font-weight: 700;
-         flex-shrink: 0;
-         font-size: 20px;
-      }
-
-      .timeline-icon {
-         font-size: 28px;
-         color: var(--primary-blue-dark);
-      }
-
-      .timeline-title {
-         flex: 1;
-      }
-
-      .timeline-title h3 {
-         font-size: 20px;
-         font-weight: 600;
-         color: #0a0a0a;
-         margin-bottom: 4px;
-      }
-
-      .timeline-duration {
-         font-size: 14px;
-         color: #6a7282;
-         font-weight: 600;
-      }
-
-      .timeline-content {
-         max-height: 0;
-         overflow: hidden;
-         transition: max-height 0.35s ease;
-         margin-top: 0;
-         padding-left: 64px;
-         color: #364153;
-         font-size: 16px;
-         line-height: 1.6;
-      }
-
-      .timeline-item input:checked ~ .timeline-content {
-         max-height: 2000px;
-         margin-top: 16px;
-      }
-
-      .timeline-chevron {
-         width: 10px;
-         height: 10px;
-         border-right: 2px solid #000;
-         border-bottom: 2px solid #000;
-         transform: rotate(45deg);
-         transition: transform 0.3s ease;
-         margin-left: auto;
-      }
-
-      .timeline-item input:checked + .timeline-header .timeline-chevron {
-         transform: rotate(-135deg);
-      }
-
-      .timeline-tags {
-         display: flex;
-         flex-wrap: wrap;
-         gap: 8px;
-         margin-top: 16px;
-      }
-
-      .timeline-tag {
-         background: linear-gradient(135deg, rgba(0, 124, 186, 0.08), rgba(1, 112, 185, 0.08));
-         padding: 6px 12px;
-         border-radius: 20px;
-         font-size: 13px;
-         font-weight: 500;
-         color: var(--primary-blue-dark);
-         border: 1px solid rgba(0, 124, 186, 0.2);
-      }
-
-      .view-details-btn {
-         margin-top: 16px;
-         font-size: 14px;
-         padding: 8px 16px;
-      }
-
-      /* ===========================
-         STATS SECTION
-      =========================== */
-      #stats {
-         padding: 64px 0;
-         background-color: #fff;
-      }
-
-      .stats-grid {
-         display: grid;
-         grid-template-columns: repeat(4, 1fr);
-         gap: 24px;
-         margin-top: 48px;
-      }
-
-      .stat-card-main {
-         background-color: #fff;
-         border-radius: 14px;
-         padding: 24px;
-         box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
-         display: flex;
-         flex-direction: column;
-         align-items: center;
-         text-align: center;
-      }
-
-      .stat-icon-wrapper {
-         width: 64px;
-         height: 64px;
-         background-color: var(--primary-blue);
-         border-radius: 50%;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         margin-bottom: 16px;
-      }
-
-      .stat-icon-wrapper i {
-         color: white;
-         font-size: 32px;
-      }
-
-      .stat-value {
-         font-size: 32px;
-         font-weight: 700;
-         color: var(--primary-blue-dark);
-         margin-bottom: 8px;
-      }
-
-      .stat-label {
-         font-size: 14px;
-         color: var(--text-gray);
-         line-height: 1.4;
-      }
-
-      /* ===========================
-         MODAL STYLES
-      =========================== */
-      .modal {
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background: #fff; color: var(--text-dark); line-height: 1.5; }
+      h1,h2,h3,h4,h5,h6,p { margin: 0; }
+      a { text-decoration: none; color: inherit; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      img { display: block; }
+
+      /* ========== UTILITIES ========== */
+      .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+      .text-blue { color: var(--primary-blue-dark); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease; border: none; }
+      .btn-primary { background: var(--primary-blue-dark); color: white; box-shadow: 0 4px 15px rgba(1,112,185,0.3); }
+      .btn-primary:hover { background: var(--primary-blue); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(1,112,185,0.4); }
+      .btn-outline { background: white; color: var(--primary-blue-dark); border: 2px solid var(--primary-blue-dark); }
+      .btn-outline:hover { background: var(--primary-blue-dark); color: white; transform: translateY(-2px); }
+      .section-title { font-size: 32px; font-weight: 700; color: var(--text-dark); margin-bottom: 16px; }
+      .section-subtitle { font-size: 18px; color: var(--text-gray); line-height: 1.6; }
+
+      /* ========== HEADER ========== */
+      .site-header { background: #fff; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+      .header-container { display: flex; justify-content: space-between; align-items: center; }
+      .logo-img { height: 54px; width: auto; }
+      .header-contact { display: flex; align-items: center; gap: 24px; margin-right: 16px; }
+      .header-contact-item { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-gray); }
+      .header-contact-item i { color: var(--primary-blue-dark); font-size: 18px; }
+      .header-right { display: flex; align-items: center; }
+      .header-btn { padding: 8px 16px; font-size: 14px; border-width: 1px; }
+
+      /* ========== HERO ========== */
+      #hero { padding: 64px 0; background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%); color: white; position: relative; overflow: hidden; }
+      #hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%); }
+      .hero-container { position: relative; z-index: 1; }
+      .hero-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+      .hero-title { font-size: 48px; font-weight: 700; line-height: 1.2; margin-bottom: 24px; color: white; }
+      .hero-description { font-size: 18px; margin-bottom: 32px; opacity: 0.95; }
+      .hero-actions { display: flex; gap: 12px; margin-bottom: 48px; }
+      .hero-actions .btn-primary { background: white; color: var(--primary-blue-dark); }
+      .hero-actions .btn-primary:hover { background: rgba(255,255,255,0.9); }
+      .scroll-indicator { text-align: center; margin-top: 32px; cursor: pointer; animation: bounce 2s ease-in-out infinite; }
+      @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+      .scroll-indicator i { font-size: 32px; opacity: 0.8; }
+
+      /* ========== STATS SECTION ========== */
+      #stats { padding: 64px 0; background: #fff; }
+      .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 48px; }
+      .stat-card-main { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+      .stat-card-main:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+      .stat-icon-wrapper { width: 64px; height: 64px; background: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+      .stat-icon-wrapper i { color: white; font-size: 32px; }
+      .stat-value { font-size: 32px; font-weight: 700; color: var(--primary-blue-dark); margin-bottom: 8px; }
+      .stat-label { font-size: 14px; color: var(--text-gray); line-height: 1.4; }
+
+      /* ========== TIMELINE SECTION ========== */
+      #journey-timeline { padding: 64px 0; background: #f5f5f5; }
+      .timeline-container { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+      .timeline-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+      .timeline-item:hover { transform: translateX(5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+      .timeline-item input { display: none; }
+      .timeline-header { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+      .timeline-number { width: 48px; height: 48px; background: var(--primary-blue-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 20px; }
+      .timeline-icon { font-size: 28px; color: var(--primary-blue-dark); }
+      .timeline-title { flex: 1; }
+      .timeline-title h3 { font-size: 20px; font-weight: 600; color: #0a0a0a; margin-bottom: 4px; }
+      .timeline-duration { font-size: 14px; color: #6a7282; font-weight: 600; }
+      .timeline-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; margin-top: 0; padding-left: 64px; color: #364153; font-size: 16px; line-height: 1.6; }
+      .timeline-item input:checked ~ .timeline-content { max-height: 2000px; margin-top: 16px; }
+      .timeline-chevron { width: 10px; height: 10px; border-right: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(45deg); transition: transform 0.3s ease; margin-left: auto; flex-shrink: 0; }
+      .timeline-item input:checked + .timeline-header .timeline-chevron { transform: rotate(-135deg); }
+      .timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .timeline-tag { background: linear-gradient(135deg,rgba(0,124,186,0.08),rgba(1,112,185,0.08)); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--primary-blue-dark); border: 1px solid rgba(0,124,186,0.2); }
+      .view-details-btn { margin-top: 16px; font-size: 14px; padding: 8px 16px; }
+
+      /* ========== AVATAR GUIDE ========== */
+      .avatar-guide { position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; }
+      .avatar-circle { width: 80px; height: 80px; background: linear-gradient(135deg,var(--primary-blue),var(--primary-blue-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,124,186,0.3); transition: all 0.3s ease; border: 4px solid white; position: relative; }
+      .avatar-circle:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(0,124,186,0.4); }
+      .avatar-icon { font-size: 40px; color: white; }
+      .avatar-pulse { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 100%; height: 100%; border-radius: 50%; background: var(--primary-blue-dark); opacity: 0.7; animation: pulse 2s ease-out infinite; }
+      @keyframes pulse { 0% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; } 100% { transform: translate(-50%,-50%) scale(1.5); opacity: 0; } }
+      .avatar-tooltip { position: absolute; bottom: 100%; right: 0; margin-bottom: 1rem; background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); max-width: 420px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; border: 2px solid var(--primary-blue); }
+      .avatar-tooltip.active { opacity: 1; visibility: visible; transform: translateY(0); }
+      .avatar-tooltip::after { content: ''; position: absolute; bottom: -10px; right: 20px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid var(--primary-blue); }
+      .tooltip-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+      .tooltip-avatar { width: 40px; height: 40px; background: linear-gradient(135deg,var(--primary-blue),var(--primary-blue-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+      .tooltip-avatar i { color: white; font-size: 20px; }
+      .tooltip-name { font-weight: 700; color: var(--primary-blue-dark); font-size: 1rem; }
+      .tooltip-role { font-size: 0.75rem; color: var(--text-light-gray); text-transform: uppercase; letter-spacing: 0.05em; }
+      .tooltip-message { color: var(--text-gray); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem; transition: opacity 0.2s ease; }
+      .tooltip-actions { display: flex; gap: 0.5rem; }
+      .tooltip-btn { flex: 1; padding: 0.6rem 1rem; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; border: none; }
+      .tooltip-btn-primary { background: var(--primary-blue-dark); color: white; }
+      .tooltip-btn-primary:hover { background: var(--primary-blue); transform: translateY(-2px); }
+      .tooltip-btn-secondary { background: var(--bg-light); color: var(--text-dark); }
+      .tooltip-btn-secondary:hover { background: #e8ecf1; }
+      .close-tooltip { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; color: var(--text-light-gray); cursor: pointer; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; transition: color 0.3s ease; }
+      .close-tooltip:hover { color: var(--primary-blue); }
+      .notification-badge { position: absolute; top: -5px; right: -5px; width: 24px; height: 24px; background: #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 700; border: 2px solid white; animation: bounce-notification 2s ease-in-out infinite; }
+      @keyframes bounce-notification { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+      /* ========== FOOTER ========== */
+      #footer { background: var(--primary-blue); color: white; padding: 48px 0; font-size: 12px; }
+      .copyright { margin-bottom: 16px; font-weight: 600; }
+
+      /* ========================================================
+         DETAIL PAGES — Full SPA page-within-page architecture
+         ======================================================== */
+      .detail-page {
          display: none;
          position: fixed;
-         top: 0;
-         left: 0;
-         width: 100%;
-         height: 100%;
-         background: rgba(0, 0, 0, 0.8);
+         inset: 0;
+         background: #f8fafc;
          z-index: 2000;
-         overflow-y: auto;
-         animation: fadeIn 0.3s ease;
-      }
-
-      .modal.active {
-         display: block;
-      }
-
-      @keyframes fadeIn {
-         from { opacity: 0; }
-         to { opacity: 1; }
-      }
-
-      .modal-content {
-         background: var(--bg-light);
-         max-width: 1200px;
-         margin: 2rem auto;
-         border-radius: 20px;
          overflow: hidden;
-         animation: slideUp 0.4s ease;
-         position: relative;
+         flex-direction: column;
       }
-
-      @keyframes slideUp {
-         from {
-            opacity: 0;
-            transform: translateY(50px);
-         }
-         to {
-            opacity: 1;
-            transform: translateY(0);
-         }
-      }
-
-      .modal-close {
-         position: fixed;
-         top: 2rem;
-         right: 2rem;
-         width: 50px;
-         height: 50px;
-         background: white;
-         border: none;
-         border-radius: 50%;
-         font-size: 1.5rem;
-         cursor: pointer;
-         z-index: 2001;
+      .detail-page.active {
          display: flex;
-         align-items: center;
-         justify-content: center;
-         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-         transition: all 0.3s ease;
-         color: var(--text-dark);
+         animation: dpSlideIn 0.45s cubic-bezier(0.22,1,0.36,1);
+      }
+      @keyframes dpSlideIn {
+         from { opacity: 0; transform: translateX(80px); }
+         to   { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes dpSlideOut {
+         from { opacity: 1; transform: translateX(0); }
+         to   { opacity: 0; transform: translateX(80px); }
       }
 
-      .modal-close:hover {
-         transform: rotate(90deg);
-         background: var(--primary-blue);
-         color: white;
-      }
-
-      .modal-hero {
-         height: 300px;
-         background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
-         position: relative;
-         overflow: hidden;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-      }
-
-      .modal-hero-content {
-         position: relative;
-         z-index: 1;
-         text-align: center;
-         color: white;
-         padding: 2rem;
-      }
-
-      .modal-hero-content h2 {
-         font-size: clamp(2rem, 4vw, 3rem);
-         font-weight: 700;
-         margin-bottom: 0.5rem;
-      }
-
-      .modal-hero-content .duration {
-         font-size: 1.2rem;
-         opacity: 0.9;
-      }
-
-      .modal-body {
-         padding: 3rem;
-         background: white;
-      }
-
-      .modal-section {
-         margin-bottom: 4rem;
-      }
-
-      .modal-section-title {
-         font-size: 24px;
-         font-weight: 700;
-         color: var(--primary-blue-dark);
-         margin-bottom: 1.5rem;
-         display: flex;
-         align-items: center;
-         gap: 0.75rem;
-      }
-
-      .modal-stats-grid {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-         gap: 1.5rem;
-         margin-bottom: 2rem;
-      }
-
-      .modal-stat-card {
-         background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
-         padding: 2rem;
-         border-radius: 16px;
-         color: white;
-         text-align: center;
-         box-shadow: 0 10px 30px rgba(0, 124, 186, 0.2);
-      }
-
-      .modal-stat-number {
-         font-size: 2.5rem;
-         font-weight: 700;
-         margin-bottom: 0.5rem;
-      }
-
-      .modal-stat-label {
-         font-size: 0.95rem;
-         opacity: 0.9;
-      }
-
-      .video-container {
-         position: relative;
-         padding-bottom: 56.25%;
-         height: 0;
-         overflow: hidden;
-         border-radius: 16px;
-         margin-bottom: 2rem;
-         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-      }
-
-      .video-container iframe {
-         position: absolute;
-         top: 0;
-         left: 0;
-         width: 100%;
-         height: 100%;
-      }
-
-      .image-gallery {
-         display: grid;
-         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-         gap: 1.5rem;
-         margin-bottom: 2rem;
-      }
-
-      .gallery-item {
-         border-radius: 16px;
-         overflow: hidden;
-         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-         transition: transform 0.3s ease;
-      }
-
-      .gallery-item:hover {
-         transform: scale(1.05);
-      }
-
-      .gallery-item img {
-         width: 100%;
-         height: 200px;
-         object-fit: cover;
-         display: block;
-      }
-
-      .blog-posts {
-         display: grid;
-         gap: 2rem;
-      }
-
-      .blog-post {
-         background: var(--bg-light);
-         padding: 2rem;
-         border-radius: 16px;
-         border-left: 4px solid var(--primary-blue);
-      }
-
-      .blog-post h4 {
-         font-size: 1.5rem;
-         color: var(--primary-blue-dark);
-         margin-bottom: 0.5rem;
-      }
-
-      .blog-meta {
-         color: var(--text-light-gray);
-         font-size: 0.9rem;
-         margin-bottom: 1rem;
-      }
-
-      .blog-excerpt {
-         color: var(--text-gray);
-         line-height: 1.7;
-      }
-
-      .resources-list {
-         display: grid;
-         gap: 1rem;
-      }
-
-      .resource-item {
-         background: var(--bg-light);
-         padding: 1.5rem;
-         border-radius: 12px;
-         display: flex;
-         align-items: center;
-         gap: 1rem;
-         transition: all 0.3s ease;
-         cursor: pointer;
-      }
-
-      .resource-item:hover {
-         background: var(--primary-blue);
-         color: white;
-         transform: translateX(10px);
-      }
-
-      .resource-icon {
-         width: 48px;
-         height: 48px;
-         background: var(--primary-blue);
-         border-radius: 50%;
-         display: flex;
-         align-items: center;
-         justify-content: center;
+      /* ---- Top Navigation Bar ---- */
+      .dp-nav {
          flex-shrink: 0;
-      }
-
-      .resource-icon i {
-         color: white;
-         font-size: 24px;
-      }
-
-      .resource-item:hover .resource-icon {
-         background: white;
-      }
-
-      .resource-item:hover .resource-icon i {
-         color: var(--primary-blue);
-      }
-
-      /* ===========================
-         AVATAR GUIDE
-      =========================== */
-      .avatar-guide {
-         position: fixed;
-         bottom: 2rem;
-         right: 2rem;
-         z-index: 1000;
-      }
-
-      .avatar-circle {
-         width: 80px;
-         height: 80px;
-         background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
-         border-radius: 50%;
+         background: #fff;
+         border-bottom: 1px solid #e5e7eb;
          display: flex;
          align-items: center;
-         justify-content: center;
-         cursor: pointer;
-         box-shadow: 0 10px 30px rgba(0, 124, 186, 0.3);
-         transition: all 0.3s ease;
-         border: 4px solid white;
+         justify-content: space-between;
+         padding: 0 32px;
+         height: 64px;
+         box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+         z-index: 10;
+      }
+      .dp-nav-left { display: flex; align-items: center; gap: 20px; }
+      .dp-logo { height: 38px; width: auto; }
+      .dp-nav-divider { width: 1px; height: 28px; background: #e5e7eb; }
+      .dp-nav-stage-label { font-size: 13px; font-weight: 600; color: var(--text-light-gray); }
+      .dp-nav-stage-title { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+      .dp-back-btn {
+         display: inline-flex; align-items: center; gap: 7px;
+         background: none; border: 1.5px solid #e5e7eb;
+         padding: 8px 18px; border-radius: 8px;
+         font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600;
+         color: var(--text-gray); cursor: pointer;
+         transition: all 0.2s ease;
+      }
+      .dp-back-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); background: rgba(0,124,186,0.04); transform: translateX(-2px); }
+      .dp-back-btn i { font-size: 18px; }
+
+      /* ---- Stage Progress Tracker ---- */
+      .dp-progress-bar {
+         flex-shrink: 0;
+         background: white;
+         border-bottom: 1px solid #eef0f3;
+         padding: 0 32px;
+         display: flex;
+         align-items: center;
+         gap: 0;
+         height: 52px;
+         overflow-x: auto;
+      }
+      .dp-progress-bar::-webkit-scrollbar { display: none; }
+      .dp-stage-pill {
+         display: flex; align-items: center; gap: 8px;
+         padding: 6px 16px; border-radius: 24px;
+         font-size: 12px; font-weight: 600;
+         white-space: nowrap; cursor: pointer;
+         transition: all 0.2s ease;
+         color: #9ca3af;
+         border: none; background: none;
+         font-family: 'Montserrat', sans-serif;
+      }
+      .dp-stage-pill:hover { color: var(--primary-blue); }
+      .dp-stage-pill.active { background: var(--primary-blue-dark); color: white; }
+      .dp-stage-pill .pill-num {
+         width: 20px; height: 20px; border-radius: 50%;
+         background: rgba(255,255,255,0.25);
+         display: flex; align-items: center; justify-content: center;
+         font-size: 11px; font-weight: 700;
+      }
+      .dp-stage-pill:not(.active) .pill-num {
+         background: #e5e7eb; color: #6b7280;
+      }
+      .dp-progress-connector { width: 24px; height: 2px; background: #e5e7eb; flex-shrink: 0; }
+      .dp-progress-connector.done { background: var(--primary-blue-dark); opacity: 0.4; }
+
+      /* ---- Main Layout ---- */
+      .dp-body {
+         flex: 1;
+         display: flex;
+         overflow: hidden;
+      }
+
+      /* ---- Sidebar ---- */
+      .dp-sidebar {
+         width: 300px;
+         flex-shrink: 0;
+         background: white;
+         border-right: 1px solid #eef0f3;
+         overflow-y: auto;
+         padding: 28px 20px;
+         display: flex;
+         flex-direction: column;
+         gap: 24px;
+      }
+      .dp-sidebar::-webkit-scrollbar { width: 4px; }
+      .dp-sidebar::-webkit-scrollbar-track { background: transparent; }
+      .dp-sidebar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+
+      .dp-sidebar-section-label {
+         font-size: 10px; font-weight: 700;
+         letter-spacing: 0.1em; text-transform: uppercase;
+         color: #9ca3af; margin-bottom: 10px;
+      }
+
+      /* Stage nav list */
+      .dp-stage-nav { display: flex; flex-direction: column; gap: 4px; }
+      .dp-stage-nav-item {
+         display: flex; align-items: center; gap: 10px;
+         padding: 9px 12px; border-radius: 10px;
+         cursor: pointer; border: none; background: none;
+         font-family: 'Montserrat', sans-serif;
+         text-align: left; width: 100%;
+         transition: all 0.2s ease;
+      }
+      .dp-stage-nav-item:hover { background: #f3f8fc; }
+      .dp-stage-nav-item.active { background: rgba(1,112,185,0.08); }
+      .dp-stage-nav-num {
+         width: 28px; height: 28px; border-radius: 50%;
+         background: #f0f4f8; color: #6b7280;
+         display: flex; align-items: center; justify-content: center;
+         font-size: 12px; font-weight: 700; flex-shrink: 0;
+         transition: all 0.2s ease;
+      }
+      .dp-stage-nav-item.active .dp-stage-nav-num { background: var(--primary-blue-dark); color: white; }
+      .dp-stage-nav-text { flex: 1; }
+      .dp-stage-nav-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+      .dp-stage-nav-item.active .dp-stage-nav-name { color: var(--primary-blue-dark); }
+      .dp-stage-nav-dur { font-size: 11px; color: #9ca3af; }
+
+      /* Sidebar quick fact cards */
+      .dp-quick-facts { display: flex; flex-direction: column; gap: 10px; }
+      .dp-qf-item {
+         display: flex; align-items: center; gap: 12px;
+         background: #f8fafc; border-radius: 10px; padding: 12px 14px;
+         border-left: 3px solid var(--primary-blue);
+      }
+      .dp-qf-icon { color: var(--primary-blue); font-size: 20px; flex-shrink: 0; }
+      .dp-qf-val { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+      .dp-qf-lbl { font-size: 11px; color: var(--text-light-gray); }
+
+      /* Dr. Chen tip card */
+      .dp-chen-card {
+         background: linear-gradient(135deg, #0170b9 0%, #005a96 100%);
+         border-radius: 14px; padding: 18px;
+         color: white;
+      }
+      .dp-chen-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .dp-chen-avatar {
+         width: 38px; height: 38px; border-radius: 50%;
+         background: rgba(255,255,255,0.2);
+         display: flex; align-items: center; justify-content: center;
+         border: 2px solid rgba(255,255,255,0.4);
+      }
+      .dp-chen-avatar i { font-size: 20px; color: white; }
+      .dp-chen-name { font-size: 13px; font-weight: 700; }
+      .dp-chen-role { font-size: 10px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+      .dp-chen-tip { font-size: 12.5px; line-height: 1.65; opacity: 0.92; font-style: italic; }
+
+      /* ---- Main Content Area ---- */
+      .dp-main {
+         flex: 1;
+         overflow-y: auto;
+         padding: 0 0 60px 0;
+      }
+      .dp-main::-webkit-scrollbar { width: 5px; }
+      .dp-main::-webkit-scrollbar-track { background: transparent; }
+      .dp-main::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+      /* Hero Banner */
+      .dp-hero {
+         position: relative;
+         background: linear-gradient(135deg, #0170b9 0%, #005899 50%, #004580 100%);
+         padding: 52px 56px;
+         color: white;
+         overflow: hidden;
+      }
+      .dp-hero::before {
+         content: '';
+         position: absolute; inset: 0;
+         background:
+            radial-gradient(circle at 90% 10%, rgba(255,255,255,0.12) 0%, transparent 40%),
+            radial-gradient(circle at 10% 90%, rgba(0,0,0,0.15) 0%, transparent 40%);
+      }
+      .dp-hero-bg-num {
+         position: absolute; right: -20px; top: -30px;
+         font-size: 220px; font-weight: 900;
+         color: rgba(255,255,255,0.05);
+         line-height: 1; user-select: none;
+         pointer-events: none;
+      }
+      .dp-hero-inner { position: relative; z-index: 1; max-width: 700px; }
+      .dp-hero-eyebrow {
+         display: inline-flex; align-items: center; gap: 6px;
+         background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+         padding: 4px 14px; border-radius: 20px;
+         font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+         margin-bottom: 16px; text-transform: uppercase;
+      }
+      .dp-hero-title {
+         font-size: clamp(26px,4vw,40px);
+         font-weight: 800; line-height: 1.15;
+         margin-bottom: 12px;
+      }
+      .dp-hero-subtitle {
+         font-size: 15px; opacity: 0.88; line-height: 1.65;
+         margin-bottom: 24px;
+      }
+      .dp-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .dp-hero-tag {
+         background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+         padding: 5px 14px; border-radius: 20px;
+         font-size: 12px; font-weight: 500;
+      }
+
+      /* Content wrapper */
+      .dp-content { padding: 40px 56px; max-width: 900px; }
+
+      /* Section headings */
+      .dp-section { margin-bottom: 48px; }
+      .dp-section-title {
+         display: flex; align-items: center; gap: 10px;
+         font-size: 18px; font-weight: 700; color: var(--text-dark);
+         margin-bottom: 20px; padding-bottom: 12px;
+         border-bottom: 2px solid #eef0f3;
+      }
+      .dp-section-title i { color: var(--primary-blue); font-size: 22px; }
+
+      /* Big stat row — horizontal cards */
+      .dp-stats-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 14px; }
+      .dp-stat-card {
+         background: white; border-radius: 14px; padding: 20px 18px;
+         border: 1px solid #eef0f3;
+         box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+         transition: all 0.25s ease;
+         position: relative; overflow: hidden;
+      }
+      .dp-stat-card::after {
+         content: ''; position: absolute;
+         top: 0; left: 0; right: 0; height: 3px;
+         background: linear-gradient(90deg, var(--primary-blue), var(--primary-blue-dark));
+         border-radius: 14px 14px 0 0;
+      }
+      .dp-stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+      .dp-stat-icon-wrap { margin-bottom: 12px; }
+      .dp-stat-icon-wrap i { font-size: 26px; color: var(--primary-blue); }
+      .dp-stat-num { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+      .dp-stat-lbl { font-size: 12px; color: var(--text-light-gray); font-weight: 500; line-height: 1.4; }
+
+      /* Checklist */
+      .dp-checklist { display: flex; flex-direction: column; gap: 10px; }
+      .dp-check-item {
+         display: flex; align-items: flex-start; gap: 14px;
+         background: white; border-radius: 12px; padding: 14px 18px;
+         border: 1px solid #eef0f3;
+         transition: all 0.2s ease;
+      }
+      .dp-check-item:hover { border-color: rgba(1,112,185,0.3); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+      .dp-check-circle {
+         width: 32px; height: 32px; border-radius: 50%;
+         background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+         display: flex; align-items: center; justify-content: center;
+         flex-shrink: 0; margin-top: 1px;
+      }
+      .dp-check-circle i { color: white; font-size: 16px; }
+      .dp-check-title { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+      .dp-check-desc { font-size: 13px; color: var(--text-gray); line-height: 1.5; }
+
+      /* Milestone mini-timeline */
+      .dp-milestones { display: flex; flex-direction: column; gap: 0; }
+      .dp-milestone {
+         display: flex; gap: 20px;
+         padding-bottom: 28px;
          position: relative;
       }
-
-      .avatar-circle:hover {
-         transform: scale(1.1);
-         box-shadow: 0 15px 40px rgba(0, 124, 186, 0.4);
+      .dp-milestone:last-child { padding-bottom: 0; }
+      .dp-milestone-spine { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+      .dp-milestone-dot {
+         width: 36px; height: 36px; border-radius: 50%;
+         background: var(--primary-blue-dark); color: white;
+         display: flex; align-items: center; justify-content: center;
+         font-size: 13px; font-weight: 700; z-index: 1;
+      }
+      .dp-milestone-line { width: 2px; background: #e5e7eb; flex: 1; margin-top: 6px; }
+      .dp-milestone:last-child .dp-milestone-line { display: none; }
+      .dp-milestone-content { padding-top: 6px; }
+      .dp-milestone-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+      .dp-milestone-desc { font-size: 13px; color: var(--text-gray); line-height: 1.55; }
+      .dp-milestone-badge {
+         display: inline-block; margin-top: 6px;
+         background: rgba(1,112,185,0.08); color: var(--primary-blue-dark);
+         border: 1px solid rgba(1,112,185,0.2);
+         padding: 3px 10px; border-radius: 12px;
+         font-size: 11px; font-weight: 600;
       }
 
-      .avatar-icon {
-         font-size: 40px;
-         color: white;
+      /* Highlight / callout box */
+      .dp-callout {
+         background: linear-gradient(135deg, #edf4fb 0%, #e8f0f9 100%);
+         border: 1px solid rgba(1,112,185,0.2);
+         border-left: 4px solid var(--primary-blue);
+         border-radius: 12px; padding: 20px 22px;
+         display: flex; gap: 14px; align-items: flex-start;
       }
+      .dp-callout i { color: var(--primary-blue); font-size: 22px; margin-top: 1px; flex-shrink: 0; }
+      .dp-callout-title { font-size: 14px; font-weight: 700; color: var(--primary-blue-dark); margin-bottom: 5px; }
+      .dp-callout-text { font-size: 13px; color: var(--text-gray); line-height: 1.6; }
 
-      .avatar-pulse {
-         position: absolute;
-         top: 50%;
-         left: 50%;
-         transform: translate(-50%, -50%);
-         width: 100%;
-         height: 100%;
-         border-radius: 50%;
-         background: var(--primary-blue-dark);
-         opacity: 0.7;
-         animation: pulse 2s ease-out infinite;
+      /* Two-col info cards */
+      .dp-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .dp-info-card {
+         background: white; border-radius: 12px; padding: 18px 20px;
+         border: 1px solid #eef0f3;
       }
+      .dp-info-card-icon { font-size: 22px; color: var(--primary-blue); margin-bottom: 8px; }
+      .dp-info-card-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+      .dp-info-card-text { font-size: 12.5px; color: var(--text-gray); line-height: 1.6; }
 
-      @keyframes pulse {
-         0% {
-            transform: translate(-50%, -50%) scale(1);
-            opacity: 0.7;
-         }
-         100% {
-            transform: translate(-50%, -50%) scale(1.5);
-            opacity: 0;
-         }
+      /* Specialties / tag cloud */
+      .dp-tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+      .dp-tag {
+         display: flex; align-items: center; gap: 6px;
+         background: white; border: 1px solid #e5e7eb;
+         border-radius: 24px; padding: 8px 16px;
+         font-size: 13px; font-weight: 500; color: var(--text-dark);
+         transition: all 0.2s ease;
       }
+      .dp-tag:hover { border-color: var(--primary-blue); color: var(--primary-blue); background: rgba(0,124,186,0.04); }
+      .dp-tag i { font-size: 16px; color: var(--primary-blue); }
 
-      .avatar-tooltip {
-         position: absolute;
-         bottom: 100%;
-         right: 0;
-         margin-bottom: 1rem;
-         background: white;
-         padding: 1.5rem;
-         border-radius: 16px;
-         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-         max-width: 320px;
-         opacity: 0;
-         visibility: hidden;
-         transform: translateY(10px);
-         transition: all 0.3s ease;
-         border: 2px solid var(--primary-blue);
+      /* Progress bars */
+      .dp-bars { display: flex; flex-direction: column; gap: 14px; }
+      .dp-bar-item { }
+      .dp-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+      .dp-bar-label { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+      .dp-bar-val { font-size: 13px; font-weight: 700; color: var(--primary-blue-dark); }
+      .dp-bar-track { height: 8px; background: #eef0f3; border-radius: 99px; overflow: hidden; }
+      .dp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary-blue), var(--primary-blue-dark)); border-radius: 99px; transition: width 0.8s ease; }
+
+      /* Video embed */
+      .dp-video { position: relative; padding-bottom: 56.25%; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+      .dp-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+      /* Page footer nav (prev/next) */
+      .dp-page-nav {
+         display: flex; align-items: center; justify-content: space-between;
+         padding: 28px 56px; background: white;
+         border-top: 1px solid #eef0f3;
+         margin-top: 20px;
       }
-
-      .avatar-tooltip.active {
-         opacity: 1;
-         visibility: visible;
-         transform: translateY(0);
+      .dp-nav-btn {
+         display: flex; align-items: center; gap: 10px;
+         background: none; border: 1.5px solid #e5e7eb;
+         padding: 12px 20px; border-radius: 10px;
+         font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600;
+         color: var(--text-gray); cursor: pointer;
+         transition: all 0.25s ease;
       }
-
-      .avatar-tooltip::after {
-         content: '';
-         position: absolute;
-         bottom: -10px;
-         right: 20px;
-         width: 0;
-         height: 0;
-         border-left: 10px solid transparent;
-         border-right: 10px solid transparent;
-         border-top: 10px solid var(--primary-blue);
+      .dp-nav-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); transform: translateX(0); }
+      .dp-nav-btn.next:hover { transform: translateX(4px); }
+      .dp-nav-btn.prev:hover { transform: translateX(-4px); }
+      .dp-nav-btn i { font-size: 20px; }
+      .dp-nav-btn-sub { font-size: 11px; font-weight: 500; color: #9ca3af; }
+      .dp-nav-btn-main { font-size: 13px; font-weight: 700; color: inherit; }
+      .dp-nav-cta {
+         display: flex; align-items: center; gap: 12px;
+         background: var(--primary-blue-dark); color: white;
+         padding: 12px 28px; border-radius: 10px;
+         font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+         cursor: pointer; border: none; transition: all 0.25s ease;
       }
+      .dp-nav-cta:hover { background: var(--primary-blue); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(1,112,185,0.35); }
 
-      .tooltip-header {
-         display: flex;
-         align-items: center;
-         gap: 0.75rem;
-         margin-bottom: 0.75rem;
-      }
-
-      .tooltip-avatar {
-         width: 40px;
-         height: 40px;
-         background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
-         border-radius: 50%;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-      }
-
-      .tooltip-avatar i {
-         color: white;
-         font-size: 20px;
-      }
-
-      .tooltip-name {
-         font-weight: 700;
-         color: var(--primary-blue-dark);
-         font-size: 1rem;
-      }
-
-      .tooltip-role {
-         font-size: 0.75rem;
-         color: var(--text-light-gray);
-         text-transform: uppercase;
-         letter-spacing: 0.05em;
-      }
-
-      .tooltip-message {
-         color: var(--text-gray);
-         line-height: 1.6;
-         font-size: 0.95rem;
-         margin-bottom: 1rem;
-      }
-
-      .tooltip-actions {
-         display: flex;
-         gap: 0.5rem;
-      }
-
-      .tooltip-btn {
-         flex: 1;
-         padding: 0.6rem 1rem;
-         border-radius: 8px;
-         font-weight: 600;
-         font-size: 0.85rem;
-         cursor: pointer;
-         transition: all 0.3s ease;
-         border: none;
-      }
-
-      .tooltip-btn-primary {
-         background: var(--primary-blue-dark);
-         color: white;
-      }
-
-      .tooltip-btn-primary:hover {
-         background: var(--primary-blue);
-         transform: translateY(-2px);
-      }
-
-      .tooltip-btn-secondary {
-         background: var(--bg-light);
-         color: var(--text-dark);
-      }
-
-      .tooltip-btn-secondary:hover {
-         background: #e8ecf1;
-      }
-
-      .close-tooltip {
-         position: absolute;
-         top: 1rem;
-         right: 1rem;
-         background: none;
-         border: none;
-         font-size: 1.5rem;
-         color: var(--text-light-gray);
-         cursor: pointer;
-         width: 24px;
-         height: 24px;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         transition: color 0.3s ease;
-      }
-
-      .close-tooltip:hover {
-         color: var(--primary-blue);
-      }
-
-      .notification-badge {
-         position: absolute;
-         top: -5px;
-         right: -5px;
-         width: 24px;
-         height: 24px;
-         background: #ff6b35;
-         border-radius: 50%;
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         color: white;
-         font-size: 0.75rem;
-         font-weight: 700;
-         border: 2px solid white;
-         animation: bounce-notification 2s ease-in-out infinite;
-      }
-
-      @keyframes bounce-notification {
-         0%, 100% { transform: translateY(0); }
-         50% { transform: translateY(-5px); }
-      }
-
-      /* ===========================
-         FOOTER
-      =========================== */
-      #footer {
-         background-color: var(--primary-blue);
-         color: white;
-         padding: 48px 0;
-         font-size: 12px;
-      }
-
-      .copyright {
-         margin-bottom: 16px;
-         font-weight: 600;
-      }
-
-      /* ===========================
-         RESPONSIVE
-      =========================== */
+      /* ---- Responsive ---- */
       @media (max-width: 992px) {
-         .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-         }
-
-         .modal-body {
-            padding: 2rem 1.5rem;
-         }
+         .stats-grid { grid-template-columns: repeat(2,1fr); }
+         .dp-sidebar { width: 240px; }
+         .dp-content { padding: 32px 36px; }
+         .dp-hero { padding: 40px 36px; }
+         .dp-page-nav { padding: 20px 36px; }
       }
-
       @media (max-width: 768px) {
-         .hero-title {
-            font-size: 32px;
-         }
-
-         .section-title {
-            font-size: 24px;
-         }
-
-         .stats-grid {
-            grid-template-columns: 1fr;
-         }
-
-         .timeline-content {
-            padding-left: 0;
-         }
-
-         .avatar-guide {
-            bottom: 1rem;
-            right: 1rem;
-         }
-
-         .avatar-circle {
-            width: 60px;
-            height: 60px;
-         }
-
-         .avatar-icon {
-            font-size: 30px;
-         }
-
-         .header-contact {
-            display: none;
-         }
+         .hero-title { font-size: 32px; }
+         .section-title { font-size: 24px; }
+         .stats-grid { grid-template-columns: 1fr; }
+         .timeline-content { padding-left: 0; }
+         .avatar-guide { bottom: 1rem; right: 1rem; }
+         .avatar-circle { width: 60px; height: 60px; }
+         .avatar-icon { font-size: 30px; }
+         .header-contact { display: none; }
+         .dp-sidebar { display: none; }
+         .dp-info-grid { grid-template-columns: 1fr; }
+         .dp-content { padding: 24px 20px; }
+         .dp-hero { padding: 32px 20px; }
+         .dp-page-nav { padding: 16px 20px; flex-wrap: wrap; gap: 12px; }
       }
    </style>
 </head>
 <body>
+   <!-- ============================================================
+        MAIN PAGE
+        ============================================================ -->
+
    <!-- HEADER -->
    <section id="header">
       <header class="site-header">
@@ -1089,21 +570,14 @@
       </header>
    </section>
 
-   <!-- HERO SECTION -->
+   <!-- HERO -->
    <section id="hero">
       <div class="container hero-container">
          <div class="hero-badge">Your Path to Medicine</div>
-         <h1 class="hero-title">
-            From Aspiring Student to <br/>Practicing Physician
-         </h1>
-         <p class="hero-description">
-            Explore the complete medical journey from discovery to licensure. Each stage builds on the last, preparing you to become a skilled, compassionate physician.
-         </p>
+         <h1 class="hero-title">From Aspiring Student to<br/>Practicing Physician</h1>
+         <p class="hero-description">Explore the complete medical journey from discovery to licensure. Each stage builds on the last, preparing you to become a skilled, compassionate physician.</p>
          <div class="hero-actions">
-            <a href="#journey-timeline" class="btn btn-primary">
-               Explore The Journey
-               <i class="material-icons-outlined">arrow_forward</i>
-            </a>
+            <a href="#journey-timeline" class="btn btn-primary">Explore The Journey <i class="material-icons-outlined">arrow_forward</i></a>
          </div>
          <div class="scroll-indicator" onclick="scrollToTimeline()">
             <i class="material-icons-outlined">keyboard_arrow_down</i>
@@ -1111,39 +585,29 @@
       </div>
    </section>
 
-   <!-- STATS SECTION -->
+   <!-- STATS -->
    <section id="stats">
       <div class="container">
          <h2 class="section-title">The Medical Journey <span class="text-blue">By The Numbers</span></h2>
-         <p class="section-subtitle">
-            Understanding the timeline and commitment required to become a practicing physician.
-         </p>
+         <p class="section-subtitle">Understanding the timeline and commitment required to become a practicing physician.</p>
          <div class="stats-grid">
-            <div class="stat-card-main stat-card">
-               <div class="stat-icon-wrapper">
-                  <i class="material-icons-outlined">schedule</i>
-               </div>
+            <div class="stat-card-main">
+               <div class="stat-icon-wrapper"><i class="material-icons-outlined">schedule</i></div>
                <div class="stat-value">11-15</div>
                <div class="stat-label">Years Total Training After High School</div>
             </div>
-            <div class="stat-card-main stat-card">
-               <div class="stat-icon-wrapper">
-                  <i class="material-icons-outlined">school</i>
-               </div>
+            <div class="stat-card-main">
+               <div class="stat-icon-wrapper"><i class="material-icons-outlined">school</i></div>
                <div class="stat-value">4 Years</div>
                <div class="stat-label">Medical School Duration</div>
             </div>
-            <div class="stat-card-main stat-card">
-               <div class="stat-icon-wrapper">
-                  <i class="material-icons-outlined">local_hospital</i>
-               </div>
-               <div class="stat-value">3-7 Years</div>
+            <div class="stat-card-main">
+               <div class="stat-icon-wrapper"><i class="material-icons-outlined">local_hospital</i></div>
+               <div class="stat-value">3-7 Yrs</div>
                <div class="stat-label">Residency Training</div>
             </div>
-            <div class="stat-card-main stat-card">
-               <div class="stat-icon-wrapper">
-                  <i class="material-icons-outlined">trending_up</i>
-               </div>
+            <div class="stat-card-main">
+               <div class="stat-icon-wrapper"><i class="material-icons-outlined">trending_up</i></div>
                <div class="stat-value">10,000+</div>
                <div class="stat-label">Clinical Hours During Training</div>
             </div>
@@ -1151,568 +615,113 @@
       </div>
    </section>
 
-   <!-- JOURNEY TIMELINE SECTION -->
+   <!-- TIMELINE -->
    <section id="journey-timeline">
       <div class="container">
          <h2 class="section-title">Your Medical <span class="text-blue">Journey</span></h2>
-         <p class="section-subtitle">
-            Seven transformative stages that shape future physicians. Click each stage to explore in detail.
-         </p>
-         
+         <p class="section-subtitle">Seven transformative stages that shape future physicians. Click each stage to explore in detail.</p>
          <div class="timeline-container">
-            <!-- Stage 1 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage1">
                <label class="timeline-header" for="stage1">
                   <div class="timeline-number">1</div>
                   <i class="material-icons-outlined timeline-icon">explore</i>
-                  <div class="timeline-title">
-                     <h3>Prospective Student</h3>
-                     <span class="timeline-duration">Discovery Phase</span>
-                  </div>
+                  <div class="timeline-title"><h3>Prospective Student</h3><span class="timeline-duration">Discovery Phase</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>The journey begins with curiosity and calling. Prospective students discover their passion for medicine through shadowing experiences, volunteer work, and exploring the healthcare field. This phase helps confirm your commitment to a career in medicine.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Career Exploration</span>
-                     <span class="timeline-tag">Physician Shadowing</span>
-                     <span class="timeline-tag">Healthcare Volunteering</span>
-                     <span class="timeline-tag">Pre-Health Clubs</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(0)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>The journey begins with curiosity and calling. Discover your passion for medicine through shadowing, volunteering, and healthcare exploration.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Career Exploration</span><span class="timeline-tag">Physician Shadowing</span><span class="timeline-tag">Healthcare Volunteering</span><span class="timeline-tag">Pre-Health Clubs</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(0)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 2 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage2">
                <label class="timeline-header" for="stage2">
                   <div class="timeline-number">2</div>
                   <i class="material-icons-outlined timeline-icon">menu_book</i>
-                  <div class="timeline-title">
-                     <h3>Pre-Medical Studies</h3>
-                     <span class="timeline-duration">4 Years</span>
-                  </div>
+                  <div class="timeline-title"><h3>Pre-Medical Studies</h3><span class="timeline-duration">4 Years</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>Building the foundation through rigorous undergraduate coursework in biology, chemistry, physics, and mathematics. This phase develops critical thinking, scientific literacy, and the academic discipline required for medical school. Students also prepare for the MCAT exam.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Science Courses</span>
-                     <span class="timeline-tag">Research Experience</span>
-                     <span class="timeline-tag">Clinical Exposure</span>
-                     <span class="timeline-tag">MCAT Preparation</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(1)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>Building the academic foundation: rigorous science courses, clinical experience, and strategic MCAT preparation.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Science Courses</span><span class="timeline-tag">Research Experience</span><span class="timeline-tag">Clinical Exposure</span><span class="timeline-tag">MCAT Prep</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(1)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 3 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage3">
                <label class="timeline-header" for="stage3">
                   <div class="timeline-number">3</div>
                   <i class="material-icons-outlined timeline-icon">edit_note</i>
-                  <div class="timeline-title">
-                     <h3>Application Journey</h3>
-                     <span class="timeline-duration">1 Year</span>
-                  </div>
+                  <div class="timeline-title"><h3>Application Journey</h3><span class="timeline-duration">1 Year</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>Crafting a compelling narrative through personal statements, gathering recommendation letters, and navigating the competitive admissions process. Each interview is an opportunity to showcase dedication and passion for medicine.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Personal Statement</span>
-                     <span class="timeline-tag">MCAT Score</span>
-                     <span class="timeline-tag">Interviews</span>
-                     <span class="timeline-tag">Letters of Recommendation</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(2)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>Crafting your story through personal statements, gathering recommendation letters, and navigating competitive admissions.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Personal Statement</span><span class="timeline-tag">MCAT Score</span><span class="timeline-tag">Interviews</span><span class="timeline-tag">Recommendations</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(2)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 4 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage4">
                <label class="timeline-header" for="stage4">
                   <div class="timeline-number">4</div>
                   <i class="material-icons-outlined timeline-icon">science</i>
-                  <div class="timeline-title">
-                     <h3>Preclinical Training</h3>
-                     <span class="timeline-duration">Years 1-2 of Medical School</span>
-                  </div>
+                  <div class="timeline-title"><h3>Preclinical Training</h3><span class="timeline-duration">Years 1–2 of Medical School</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>Immersion in the fundamental sciences of medicine: anatomy, physiology, pharmacology, and pathology. Long hours in lecture halls and anatomy labs transform abstract knowledge into medical understanding.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Anatomy</span>
-                     <span class="timeline-tag">Biochemistry</span>
-                     <span class="timeline-tag">Pharmacology</span>
-                     <span class="timeline-tag">Pathology</span>
-                     <span class="timeline-tag">USMLE Step 1</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(3)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>Immersion in foundational medical sciences: anatomy, physiology, pharmacology, and pathology leading to USMLE Step 1.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Anatomy</span><span class="timeline-tag">Biochemistry</span><span class="timeline-tag">Pharmacology</span><span class="timeline-tag">USMLE Step 1</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(3)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 5 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage5">
                <label class="timeline-header" for="stage5">
                   <div class="timeline-number">5</div>
                   <i class="material-icons-outlined timeline-icon">medical_services</i>
-                  <div class="timeline-title">
-                     <h3>Clinical Rotations</h3>
-                     <span class="timeline-duration">Years 3-4 of Medical School</span>
-                  </div>
+                  <div class="timeline-title"><h3>Clinical Rotations</h3><span class="timeline-duration">Years 3–4 of Medical School</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>The pivotal transition from classroom to bedside. Students rotate through core specialties, learning to apply medical knowledge in real clinical settings while developing patient communication and diagnostic skills.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Internal Medicine</span>
-                     <span class="timeline-tag">Surgery</span>
-                     <span class="timeline-tag">Pediatrics</span>
-                     <span class="timeline-tag">OB/GYN</span>
-                     <span class="timeline-tag">Psychiatry</span>
-                     <span class="timeline-tag">USMLE Step 2</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(4)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>The pivotal transition from classroom to bedside across core specialties: Internal Medicine, Surgery, Pediatrics, and more.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Internal Medicine</span><span class="timeline-tag">Surgery</span><span class="timeline-tag">Pediatrics</span><span class="timeline-tag">USMLE Step 2</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(4)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 6 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage6">
                <label class="timeline-header" for="stage6">
                   <div class="timeline-number">6</div>
                   <i class="material-icons-outlined timeline-icon">work</i>
-                  <div class="timeline-title">
-                     <h3>Residency Training</h3>
-                     <span class="timeline-duration">3-7 Years</span>
-                  </div>
+                  <div class="timeline-title"><h3>Residency Training</h3><span class="timeline-duration">3–7 Years</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>Specialized, intensive training in a chosen field of medicine. Residents work under supervision while gradually assuming more responsibility, developing expertise through thousands of hours of patient care.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Specialty Training</span>
-                     <span class="timeline-tag">Direct Patient Care</span>
-                     <span class="timeline-tag">Board Preparation</span>
-                     <span class="timeline-tag">Teaching & Mentoring</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(5)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>Specialized, intensive training in your chosen field, developing expertise through thousands of hours of supervised patient care.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Specialty Training</span><span class="timeline-tag">Direct Patient Care</span><span class="timeline-tag">Board Prep</span><span class="timeline-tag">Mentoring</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(5)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
-
-            <!-- Stage 7 -->
             <div class="timeline-item">
                <input type="checkbox" id="stage7">
                <label class="timeline-header" for="stage7">
                   <div class="timeline-number">7</div>
                   <i class="material-icons-outlined timeline-icon">favorite</i>
-                  <div class="timeline-title">
-                     <h3>Practicing Physician</h3>
-                     <span class="timeline-duration">Career - Lifetime</span>
-                  </div>
+                  <div class="timeline-title"><h3>Practicing Physician</h3><span class="timeline-duration">Career — Lifetime</span></div>
                   <span class="timeline-chevron"></span>
                </label>
                <div class="timeline-content">
-                  <p>The culmination of years of dedication: board certification and independent practice. Now fully licensed, physicians continue learning throughout their careers while making meaningful differences in patients' lives every day.</p>
-                  <div class="timeline-tags">
-                     <span class="timeline-tag">Independent Practice</span>
-                     <span class="timeline-tag">Board Certified</span>
-                     <span class="timeline-tag">Continuing Education</span>
-                     <span class="timeline-tag">Mentorship</span>
-                  </div>
-                  <button class="btn btn-primary view-details-btn" onclick="openModal(6)">
-                     View Detailed Information
-                     <i class="material-icons-outlined">arrow_forward</i>
-                  </button>
+                  <p>Board-certified, licensed, and making a difference. A career defined by lifelong learning, mentorship, and meaningful patient impact.</p>
+                  <div class="timeline-tags"><span class="timeline-tag">Independent Practice</span><span class="timeline-tag">Board Certified</span><span class="timeline-tag">CME</span><span class="timeline-tag">Mentorship</span></div>
+                  <button class="btn btn-primary view-details-btn" onclick="openPage(6)">View Detailed Guide <i class="material-icons-outlined">arrow_forward</i></button>
                </div>
             </div>
          </div>
       </div>
    </section>
-
-   <!-- MODALS -->
-   <!-- Modal 0: Prospective Student -->
-   <div id="modal-0" class="modal">
-      <button class="modal-close" onclick="closeModal(0)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">explore</i> Prospective Student</h2>
-               <p class="duration">Discovery Phase</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Key Statistics
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">300+</div>
-                     <div class="modal-stat-label">Hours Recommended Clinical Experience</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">85%</div>
-                     <div class="modal-stat-label">Students Volunteer in Healthcare</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">2-3</div>
-                     <div class="modal-stat-label">Years Average Exploration</div>
-                  </div>
-               </div>
-            </div>
-
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">play_circle</i>
-                  Watch: Day in the Life
-               </h3>
-               <div class="video-container">
-                  <iframe src="https://www.youtube.com/embed/kGTM81o9fBQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-               </div>
-            </div>
-
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">photo_library</i>
-                  Explore Opportunities
-               </h3>
-               <div class="image-gallery">
-                  <div class="gallery-item">
-                     <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500" alt="Hospital volunteering">
-                  </div>
-                  <div class="gallery-item">
-                     <img src="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?w=500" alt="Medical shadowing">
-                  </div>
-                  <div class="gallery-item">
-                     <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=500" alt="Healthcare research">
-                  </div>
-               </div>
-            </div>
-
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">auto_stories</i>
-                  Student Stories
-               </h3>
-               <div class="blog-posts">
-                  <div class="blog-post">
-                     <h4>How I Discovered My Calling in Medicine</h4>
-                     <div class="blog-meta">By Sarah Martinez • Pre-Med Student</div>
-                     <p class="blog-excerpt">It wasn't a single moment, but a series of experiences that led me to medicine. From volunteering at a free clinic to shadowing my family doctor, each interaction deepened my understanding of what it means to heal...</p>
-                  </div>
-                  <div class="blog-post">
-                     <h4>From Engineering to Medicine: My Journey</h4>
-                     <div class="blog-meta">By James Chen • Career Changer</div>
-                     <p class="blog-excerpt">After five years as a software engineer, I realized my true passion lay in healthcare. The transition wasn't easy, but every challenge reinforced that I was on the right path...</p>
-                  </div>
-               </div>
-            </div>
-
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">link</i>
-                  Helpful Resources
-               </h3>
-               <div class="resources-list">
-                  <div class="resource-item">
-                     <div class="resource-icon">
-                        <i class="material-icons-outlined">book</i>
-                     </div>
-                     <div>
-                        <strong>AAMC Pre-Med Guide</strong>
-                        <p>Comprehensive resource for aspiring medical students</p>
-                     </div>
-                  </div>
-                  <div class="resource-item">
-                     <div class="resource-icon">
-                        <i class="material-icons-outlined">school</i>
-                     </div>
-                     <div>
-                        <strong>Student Doctor Network</strong>
-                        <p>Community forums and advice from current students</p>
-                     </div>
-                  </div>
-                  <div class="resource-item">
-                     <div class="resource-icon">
-                        <i class="material-icons-outlined">business_center</i>
-                     </div>
-                     <div>
-                        <strong>Shadowing Opportunities Database</strong>
-                        <p>Find physicians willing to mentor prospective students</p>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <!-- Additional modals for stages 1-6 would follow the same pattern -->
-   <!-- For brevity, I'll create simplified versions -->
-   
-   <div id="modal-1" class="modal">
-      <button class="modal-close" onclick="closeModal(1)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">menu_book</i> Pre-Medical Studies</h2>
-               <p class="duration">4 Years of Foundation Building</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Key Statistics
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">3.7</div>
-                     <div class="modal-stat-label">Average GPA for Accepted Students</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">511</div>
-                     <div class="modal-stat-label">Average MCAT Score (Accepted)</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">60%</div>
-                     <div class="modal-stat-label">With Research Experience</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">1000+</div>
-                     <div class="modal-stat-label">Study Hours Per Semester</div>
-                  </div>
-               </div>
-            </div>
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">play_circle</i>
-                  MCAT Success Strategies
-               </h3>
-               <div class="video-container">
-                  <iframe src="https://www.youtube.com/embed/ZY6h3pKqYI0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <div id="modal-2" class="modal">
-      <button class="modal-close" onclick="closeModal(2)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">edit_note</i> Application Journey</h2>
-               <p class="duration">1 Year of Strategic Planning</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Application Statistics
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">63,221</div>
-                     <div class="modal-stat-label">Med School Applicants (2024)</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">43%</div>
-                     <div class="modal-stat-label">Overall Acceptance Rate</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">16</div>
-                     <div class="modal-stat-label">Average Schools Applied To</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">$5,000</div>
-                     <div class="modal-stat-label">Average Application Cost</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <div id="modal-3" class="modal">
-      <button class="modal-close" onclick="closeModal(3)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">science</i> Preclinical Training</h2>
-               <p class="duration">Years 1-2: Building Medical Knowledge</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Academic Insights
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">40-60</div>
-                     <div class="modal-stat-label">Hours/Week of Study</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">93%</div>
-                     <div class="modal-stat-label">USMLE Step 1 Pass Rate</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">15+</div>
-                     <div class="modal-stat-label">Major Subject Areas</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">500+</div>
-                     <div class="modal-stat-label">Hours in Anatomy Lab</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <div id="modal-4" class="modal">
-      <button class="modal-close" onclick="closeModal(4)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">medical_services</i> Clinical Rotations</h2>
-               <p class="duration">Years 3-4: From Classroom to Bedside</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Rotation Statistics
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">60-80</div>
-                     <div class="modal-stat-label">Hours/Week in Hospital</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">7</div>
-                     <div class="modal-stat-label">Core Clinical Rotations</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">500+</div>
-                     <div class="modal-stat-label">Patient Encounters</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">95%</div>
-                     <div class="modal-stat-label">Step 2 CK Pass Rate</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <div id="modal-5" class="modal">
-      <button class="modal-close" onclick="closeModal(5)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">work</i> Residency Training</h2>
-               <p class="duration">3-7 Years: Becoming a Specialist</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Residency Facts
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">80</div>
-                     <div class="modal-stat-label">Max Hours/Week (ACGME)</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">$60-70K</div>
-                     <div class="modal-stat-label">Average Annual Salary</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">93%</div>
-                     <div class="modal-stat-label">Match Rate for U.S. Seniors</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">10,000+</div>
-                     <div class="modal-stat-label">Clinical Hours</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <div id="modal-6" class="modal">
-      <button class="modal-close" onclick="closeModal(6)">×</button>
-      <div class="modal-content">
-         <div class="modal-hero">
-            <div class="modal-hero-content">
-               <h2><i class="material-icons-outlined">favorite</i> Practicing Physician</h2>
-               <p class="duration">Career: Making a Difference</p>
-            </div>
-         </div>
-         <div class="modal-body">
-            <div class="modal-section">
-               <h3 class="modal-section-title">
-                  <i class="material-icons-outlined">insights</i>
-                  Career Highlights
-               </h3>
-               <div class="modal-stats-grid">
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">$200K+</div>
-                     <div class="modal-stat-label">Median Physician Salary</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">2,000+</div>
-                     <div class="modal-stat-label">Patients Treated Annually</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">50</div>
-                     <div class="modal-stat-label">CME Hours Required Yearly</div>
-                  </div>
-                  <div class="modal-stat-card">
-                     <div class="modal-stat-number">85%</div>
-                     <div class="modal-stat-label">Job Satisfaction Rate</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
 
    <!-- AVATAR GUIDE -->
    <div class="avatar-guide">
@@ -1720,17 +729,10 @@
          <div class="avatar-tooltip" id="avatar-tooltip">
             <button class="close-tooltip" onclick="closeTooltip()">×</button>
             <div class="tooltip-header">
-               <div class="tooltip-avatar">
-                  <i class="material-icons-outlined">local_hospital</i>
-               </div>
-               <div>
-                  <div class="tooltip-name">Dr. Alex Chen</div>
-                  <div class="tooltip-role">Medical Advisor</div>
-               </div>
+               <div class="tooltip-avatar"><i class="material-icons-outlined">local_hospital</i></div>
+               <div><div class="tooltip-name">Dr. Alex Chen</div><div class="tooltip-role">Medical Advisor</div></div>
             </div>
-            <div class="tooltip-message" id="tooltip-message">
-               Welcome to your medical journey! I'm here to guide you through each step. Click any milestone to learn more!
-            </div>
+            <div class="tooltip-message" id="tooltip-message">Welcome to your medical journey! I'm here to guide you through each step. Click any milestone to learn more!</div>
             <div class="tooltip-actions">
                <button class="tooltip-btn tooltip-btn-primary" onclick="nextTip()">Next Tip</button>
                <button class="tooltip-btn tooltip-btn-secondary" onclick="closeTooltip()">Got it</button>
@@ -1751,108 +753,769 @@
       </div>
    </footer>
 
+   <!-- ============================================================
+        DETAIL PAGES (7 stages)
+        ============================================================ -->
+
+   <!-- Shared sidebar stage nav items (used by all pages via JS) -->
+   <script id="stage-data" type="application/json">
+   [
+      {"icon":"explore","name":"Prospective Student","dur":"Discovery Phase"},
+      {"icon":"menu_book","name":"Pre-Medical Studies","dur":"4 Years"},
+      {"icon":"edit_note","name":"Application Journey","dur":"1 Year"},
+      {"icon":"science","name":"Preclinical Training","dur":"Years 1–2"},
+      {"icon":"medical_services","name":"Clinical Rotations","dur":"Years 3–4"},
+      {"icon":"work","name":"Residency Training","dur":"3–7 Years"},
+      {"icon":"favorite","name":"Practicing Physician","dur":"Career"}
+   ]
+   </script>
+
+   <!-- ===== PAGE 0: PROSPECTIVE STUDENT ===== -->
+   <div id="page-0" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 1 of 7</div><div class="dp-nav-stage-title">Prospective Student</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(0)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-0"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div>
+               <div class="dp-sidebar-section-label">All Stages</div>
+               <div class="dp-stage-nav" id="snav-0"></div>
+            </div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">timer</i><div><div class="dp-qf-val">1–3 yrs</div><div class="dp-qf-lbl">Exploration phase</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">volunteer_activism</i><div><div class="dp-qf-val">300+ hrs</div><div class="dp-qf-lbl">Recommended clinical experience</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">groups</i><div><div class="dp-qf-val">85%</div><div class="dp-qf-lbl">Pre-med students volunteer in healthcare</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"Don't rush past this stage. The experiences you gather now — the patients you meet while volunteering, the doctors you shadow — will shape your entire medical career and give depth to your personal statement."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">1</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">explore</i> Stage 1 — Discovery Phase</div>
+                  <h1 class="dp-hero-title">Prospective Student</h1>
+                  <p class="dp-hero-subtitle">The journey to medicine begins long before any application. This is the time to explore, question, and confirm that medicine is your calling — through real-world healthcare exposure.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">Physician Shadowing</span><span class="dp-hero-tag">Healthcare Volunteering</span><span class="dp-hero-tag">Pre-Health Clubs</span><span class="dp-hero-tag">Career Exploration</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Key Statistics</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">groups</i></div><div class="dp-stat-num">1M+</div><div class="dp-stat-lbl">Students explore pre-med annually in the U.S.</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">volunteer_activism</i></div><div class="dp-stat-num">300+</div><div class="dp-stat-lbl">Clinical hours recommended before applying</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">psychology</i></div><div class="dp-stat-num">2–3 yrs</div><div class="dp-stat-lbl">Average exploration period before committing</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">thumb_up</i></div><div class="dp-stat-num">85%</div><div class="dp-stat-lbl">Successful applicants had significant clinical experience</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">checklist</i> Your Discovery Checklist</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">visibility</i></div><div><div class="dp-check-title">Shadow a physician</div><div class="dp-check-desc">Spend time observing doctors in various specialties — primary care, surgery, pediatrics. Aim for at least 40–80 hours across different settings to understand the day-to-day reality of medicine.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">favorite_border</i></div><div><div class="dp-check-title">Volunteer in a clinical setting</div><div class="dp-check-desc">Hospital volunteering, free clinics, or hospice care provides direct patient interaction. These experiences develop empathy and demonstrate sustained commitment to medical school admissions committees.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">science</i></div><div><div class="dp-check-title">Explore research opportunities</div><div class="dp-check-desc">Lab research, public health studies, or clinical research projects expose you to the scientific foundations of medicine and strengthen your application profile significantly.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">groups</i></div><div><div class="dp-check-title">Join a pre-health organization</div><div class="dp-check-desc">Clubs like the American Medical Student Association (AMSA) or local pre-med societies connect you with mentors, organize shadowing programs, and keep you informed about the application process.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">school</i></div><div><div class="dp-check-title">Meet with a pre-health advisor</div><div class="dp-check-desc">Your college advisor can map out your academic timeline, identify gaps in your application profile, and connect you with resources specific to your institution.</div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">timeline</i> Your Exploration Timeline</div>
+                  <div class="dp-milestones">
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">1</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Research & Self-Discovery</div><div class="dp-milestone-desc">Read about medical careers, explore different specialties through online resources, and talk to family members or community members in healthcare roles.</div><span class="dp-milestone-badge">Month 1–3</span></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">2</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">First Shadowing Experience</div><div class="dp-milestone-desc">Arrange your first physician shadowing. Contact your family doctor, reach out through pre-med programs, or use platforms like the Shadowing Opportunities Network.</div><span class="dp-milestone-badge">Month 3–6</span></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">3</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Begin Volunteering</div><div class="dp-milestone-desc">Start regular volunteering at a local hospital, clinic, or hospice. Consistency matters — admissions committees look for sustained involvement, not one-time efforts.</div><span class="dp-milestone-badge">Month 6–12</span></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">4</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Commit & Plan Your Pre-Med Path</div><div class="dp-milestone-desc">With real-world exposure behind you, confirm medicine is your calling. Meet with your pre-health advisor to map out your undergraduate science courses and MCAT timeline.</div><span class="dp-milestone-badge">Year 1–2</span></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">lightbulb</i> Specialties to Explore</div>
+                  <p style="font-size:14px;color:var(--text-gray);margin-bottom:16px;line-height:1.7">Shadow across multiple specialties before committing. Each has a radically different lifestyle, patient population, and training path.</p>
+                  <div class="dp-tag-cloud">
+                     <div class="dp-tag"><i class="material-icons-outlined">favorite</i>Internal Medicine</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">healing</i>Surgery</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">child_care</i>Pediatrics</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">psychology</i>Psychiatry</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">emergency</i>Emergency Medicine</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">biotech</i>Pathology</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">pregnant_woman</i>OB/GYN</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">visibility</i>Ophthalmology</div>
+                     <div class="dp-tag"><i class="material-icons-outlined">elderly</i>Geriatrics</div>
+                  </div>
+               </div>
+
+               <div class="dp-callout">
+                  <i class="material-icons-outlined">info</i>
+                  <div><div class="dp-callout-title">AUA Insight: International Medical Schools</div><div class="dp-callout-text">Not gaining acceptance to a U.S. MD program doesn't mean the end of your dream. Caribbean medical schools like AUA offer the same rigorous curriculum and lead to the same USMLE licensing pathway. AUA graduates have matched into residencies across the U.S. and Canada.</div></div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <div></div>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> Learn About AUA</button>
+               <button class="dp-nav-btn next" onclick="openPage(1)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Pre-Medical Studies →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 1: PRE-MEDICAL STUDIES ===== -->
+   <div id="page-1" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 2 of 7</div><div class="dp-nav-stage-title">Pre-Medical Studies</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(1)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-1"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div>
+               <div class="dp-sidebar-section-label">All Stages</div>
+               <div class="dp-stage-nav" id="snav-1"></div>
+            </div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">grade</i><div><div class="dp-qf-val">3.7 GPA</div><div class="dp-qf-lbl">Average accepted applicant</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">quiz</i><div><div class="dp-qf-val">511+</div><div class="dp-qf-lbl">Average MCAT (accepted students)</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">science</i><div><div class="dp-qf-val">60%</div><div class="dp-qf-lbl">Successful applicants have research experience</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"The MCAT is a marathon, not a sprint. Start studying 6 months out, use a mix of Anki flashcards and full-length practice exams, and don't neglect the CARS section — it trips up even strong science students."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">2</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">menu_book</i> Stage 2 — 4 Years</div>
+                  <h1 class="dp-hero-title">Pre-Medical Studies</h1>
+                  <p class="dp-hero-subtitle">Four intensive years of building the academic, research, and clinical foundation required to succeed in medical school — culminating in the MCAT, the gateway exam for all medical school applicants.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">Biology & Chemistry</span><span class="dp-hero-tag">MCAT Prep</span><span class="dp-hero-tag">Research</span><span class="dp-hero-tag">Clinical Hours</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Key Statistics</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">grade</i></div><div class="dp-stat-num">3.7</div><div class="dp-stat-lbl">Average GPA for accepted students</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">quiz</i></div><div class="dp-stat-num">511</div><div class="dp-stat-lbl">Median MCAT score (accepted)</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">schedule</i></div><div class="dp-stat-num">1,000+</div><div class="dp-stat-lbl">Study hours per semester typical</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">science</i></div><div class="dp-stat-num">60%</div><div class="dp-stat-lbl">Accepted students had research experience</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">class</i> Required Pre-Med Coursework</div>
+                  <div class="dp-info-grid">
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">biotech</i></div><div class="dp-info-card-title">Biology (2 semesters)</div><div class="dp-info-card-text">General biology with lab. Covers cell biology, genetics, evolution, and ecology — the cornerstone of all medical science.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">science</i></div><div class="dp-info-card-title">General Chemistry (2 semesters)</div><div class="dp-info-card-text">Atomic structure, bonding, stoichiometry, thermodynamics, and equilibrium. Direct MCAT relevance in the Chemical Foundations section.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">colorize</i></div><div class="dp-info-card-title">Organic Chemistry (2 semesters)</div><div class="dp-info-card-text">The most feared pre-med course. Reaction mechanisms, functional groups, and spectroscopy. Study groups and practice problems are essential.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">calculate</i></div><div class="dp-info-card-title">Mathematics (Calculus & Stats)</div><div class="dp-info-card-text">Calculus I and introductory statistics. Statistics is especially critical for interpreting clinical research — a core physician skill.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">psychology</i></div><div class="dp-info-card-title">Psychology & Sociology</div><div class="dp-info-card-text">Heavily tested on the MCAT Psych/Soc section. Covers behavioral science, social determinants of health, and patient interaction.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">translate</i></div><div class="dp-info-card-title">English & Writing</div><div class="dp-info-card-text">Critical reading and expository writing skills directly improve your MCAT CARS score and your personal statement quality.</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">quiz</i> MCAT Breakdown</div>
+                  <p style="font-size:14px;color:var(--text-gray);margin-bottom:20px;line-height:1.7">The MCAT is a 7.5-hour exam scored 472–528. Each section is scored 118–132. Most competitive applicants score 510+.</p>
+                  <div class="dp-bars">
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Biological & Biochemical Foundations</span><span class="dp-bar-val">95 questions</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:100%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Chemical & Physical Foundations</span><span class="dp-bar-val">95 questions</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:100%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Critical Analysis & Reasoning (CARS)</span><span class="dp-bar-val">53 questions</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:56%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Psychological, Social & Biological</span><span class="dp-bar-val">59 questions</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:62%"></div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">tips_and_updates</i> Study Strategies That Work</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">style</i></div><div><div class="dp-check-title">Use active recall with Anki</div><div class="dp-check-desc">Spaced-repetition flashcard software dramatically outperforms re-reading for retaining the thousands of facts required in pre-med science courses and the MCAT.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">groups</i></div><div><div class="dp-check-title">Form a study group</div><div class="dp-check-desc">Teaching concepts to peers cements understanding. Small groups of 3–5 work best. Schedule regular sessions and assign topics to different members each week.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">timer</i></div><div><div class="dp-check-title">Start MCAT prep 6 months early</div><div class="dp-check-desc">Plan for 300–400 hours of MCAT preparation. Begin with a diagnostic exam to identify weak areas, then use structured resources like Princeton Review, Kaplan, or Khan Academy MCAT.</div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-callout">
+                  <i class="material-icons-outlined">lightbulb</i>
+                  <div><div class="dp-callout-title">Did you know? AUA accepts students without the MCAT</div><div class="dp-callout-text">AUA's admissions considers your overall academic profile. Strong science GPA, clinical experience, and demonstrated commitment can outweigh MCAT limitations for Caribbean medical schools.</div></div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(0)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Prospective Student</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> Apply to AUA</button>
+               <button class="dp-nav-btn next" onclick="openPage(2)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Application Journey →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 2: APPLICATION JOURNEY ===== -->
+   <div id="page-2" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 3 of 7</div><div class="dp-nav-stage-title">Application Journey</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(2)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-2"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div><div class="dp-sidebar-section-label">All Stages</div><div class="dp-stage-nav" id="snav-2"></div></div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">people</i><div><div class="dp-qf-val">63,221</div><div class="dp-qf-lbl">Med school applicants (2024)</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">percent</i><div><div class="dp-qf-val">43%</div><div class="dp-qf-lbl">U.S. allopathic acceptance rate</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">attach_money</i><div><div class="dp-qf-val">$5,000</div><div class="dp-qf-lbl">Average application cost</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"Start your personal statement in April for June submission. Your best essays answer 'Why medicine?' with a specific patient story — not generic platitudes. Have 5 people read it before you submit."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">3</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">edit_note</i> Stage 3 — 1 Year</div>
+                  <h1 class="dp-hero-title">Application Journey</h1>
+                  <p class="dp-hero-subtitle">The most emotionally intense year of the pre-med experience. Crafting your personal narrative, navigating AMCAS or AACOMAS, securing letters of recommendation, and mastering the interview process.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">AMCAS / AACOMAS</span><span class="dp-hero-tag">Personal Statement</span><span class="dp-hero-tag">MMI Interviews</span><span class="dp-hero-tag">LORs</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Application by the Numbers</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">people</i></div><div class="dp-stat-num">63K+</div><div class="dp-stat-lbl">Applicants compete each cycle</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">domain</i></div><div class="dp-stat-num">16</div><div class="dp-stat-lbl">Average schools applied to per candidate</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">percent</i></div><div class="dp-stat-num">43%</div><div class="dp-stat-lbl">Overall U.S. allopathic acceptance rate</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">attach_money</i></div><div class="dp-stat-num">$5K</div><div class="dp-stat-lbl">Average total application costs</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">timeline</i> Application Timeline</div>
+                  <div class="dp-milestones">
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Jan</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Request Letters of Recommendation</div><div class="dp-milestone-desc">Ask 3–4 recommenders early — science professors, clinical supervisors, or research mentors. Give them 2+ months and a copy of your personal statement draft.</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Apr</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Begin Personal Statement</div><div class="dp-milestone-desc">Draft your 5,300-character AMCAS personal statement. Focus on a specific moment that crystallized your commitment to medicine. Avoid clichés like "I've always wanted to help people."</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Jun</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Submit Primary Application (AMCAS/AACOMAS)</div><div class="dp-milestone-desc">Submit on opening day — early submission dramatically increases interview invite rates. Complete all activities, GPA verification, and MCAT scores before submitting.</div><span class="dp-milestone-badge">Critical Deadline</span></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Aug</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Complete Secondary Applications</div><div class="dp-milestone-desc">Most schools send supplemental essays within 2 weeks of receiving your primary. Respond within 2 weeks with thoughtful, school-specific answers. Don't copy-paste between schools.</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Oct–Feb</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Interviews</div><div class="dp-milestone-desc">Traditional panel interviews, MMI (Multiple Mini Interview) circuits, and virtual formats are all common. Practice with mock interviews and know your application inside and out.</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Mar</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Acceptances & Decision Day (May 1)</div><div class="dp-milestone-desc">Hold multiple acceptances until May 1, when you must commit to one school. If waitlisted, send letters of continued interest and update schools on new achievements.</div><span class="dp-milestone-badge">Decision Day</span></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">record_voice_over</i> Interview Preparation</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">psychology</i></div><div><div class="dp-check-title">Practice behavioral questions (STAR method)</div><div class="dp-check-desc">Situation, Task, Action, Result. Prepare 8–10 stories from your experiences that demonstrate leadership, empathy, resilience, and ethical reasoning.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">gavel</i></div><div><div class="dp-check-title">Study healthcare ethics and current events</div><div class="dp-check-desc">Interviewers frequently ask about healthcare policy, end-of-life care, resource allocation, and controversial topics. Read NEJM and JAMA perspectives.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">groups</i></div><div><div class="dp-check-title">Do mock MMI interviews</div><div class="dp-check-desc">MMIs present 6–10 timed scenarios (ethical dilemmas, roleplay, policy questions). Practice with a timer — you have exactly 2 minutes to read and 8 minutes to respond per station.</div></div></div>
+                  </div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(1)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Pre-Medical Studies</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> Apply to AUA</button>
+               <button class="dp-nav-btn next" onclick="openPage(3)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Preclinical Training →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 3: PRECLINICAL TRAINING ===== -->
+   <div id="page-3" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 4 of 7</div><div class="dp-nav-stage-title">Preclinical Training</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(3)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-3"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div><div class="dp-sidebar-section-label">All Stages</div><div class="dp-stage-nav" id="snav-3"></div></div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">schedule</i><div><div class="dp-qf-val">40–60 hrs</div><div class="dp-qf-lbl">Study hours per week</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">biotech</i><div><div class="dp-qf-val">500+ hrs</div><div class="dp-qf-lbl">In gross anatomy lab</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">verified</i><div><div class="dp-qf-val">93%</div><div class="dp-qf-lbl">AUA USMLE Step 1 pass rate</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"Treat Year 1 like building a skyscraper — the foundation has to be perfect. Anatomy, physiology, and biochemistry feed every clinical decision you'll make for the rest of your career. Don't rush it."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">4</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">science</i> Stage 4 — Medical School Years 1–2</div>
+                  <h1 class="dp-hero-title">Preclinical Training</h1>
+                  <p class="dp-hero-subtitle">Two years of foundational medical science — anatomy dissection, organ system physiology, microbiology, pharmacology, and pathology — building toward the USMLE Step 1 board exam.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">Gross Anatomy</span><span class="dp-hero-tag">Physiology</span><span class="dp-hero-tag">Pharmacology</span><span class="dp-hero-tag">USMLE Step 1</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Key Statistics</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">schedule</i></div><div class="dp-stat-num">40–60</div><div class="dp-stat-lbl">Hours per week of study expected</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">class</i></div><div class="dp-stat-num">15+</div><div class="dp-stat-lbl">Major subject areas covered</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">biotech</i></div><div class="dp-stat-num">500+</div><div class="dp-stat-lbl">Hours in gross anatomy lab</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">verified</i></div><div class="dp-stat-num">93%</div><div class="dp-stat-lbl">AUA USMLE Step 1 first-time pass rate</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">book</i> Core Curriculum Subjects</div>
+                  <div class="dp-info-grid">
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">accessibility_new</i></div><div class="dp-info-card-title">Gross Anatomy & Embryology</div><div class="dp-info-card-text">Cadaveric dissection is often a student's most formative experience. You'll memorize every structure of the human body from head to toe across hundreds of lab hours.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">monitor_heart</i></div><div class="dp-info-card-title">Physiology</div><div class="dp-info-card-text">How every organ system functions and regulates itself — cardiovascular, pulmonary, renal, endocrine, GI, and neurological. The basis for understanding disease.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">biotech</i></div><div class="dp-info-card-title">Biochemistry & Genetics</div><div class="dp-info-card-text">Metabolism, molecular biology, and inheritance patterns. Heavy enzyme kinetics and metabolic pathway content that directly predicts USMLE Step 1 performance.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">coronavirus</i></div><div class="dp-info-card-title">Microbiology & Immunology</div><div class="dp-info-card-text">Bacteria, viruses, fungi, and parasites — their mechanisms, treatments, and the immune response. High-yield for USMLE and every future infectious disease case.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">medication</i></div><div class="dp-info-card-title">Pharmacology</div><div class="dp-info-card-text">Drug mechanisms, side effects, and clinical uses for every drug class. First Aid for the USMLE integrates pharm throughout — start memorizing early.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">sick</i></div><div class="dp-info-card-title">Pathology</div><div class="dp-info-card-text">The study of disease — cellular injury, inflammation, neoplasia, and organ-specific pathological changes. The bridge between basic science and clinical medicine.</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">verified</i> Conquering USMLE Step 1</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">menu_book</i></div><div><div class="dp-check-title">Use First Aid as your bible</div><div class="dp-check-desc">First Aid for the USMLE Step 1 is the single most important resource. Read it cover to cover alongside your coursework, annotating with Pathoma and Sketchy details.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">style</i></div><div><div class="dp-check-title">Do 40+ UWorld questions daily</div><div class="div class="dp-check-desc">UWorld question bank is the gold standard for USMLE practice. Review every answer explanation thoroughly — wrong and right — to build pattern recognition.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">schedule</i></div><div><div class="dp-check-title">Dedicate 6 weeks for dedicated study</div><div class="dp-check-desc">Most students take 6–10 weeks of dedicated board prep before Step 1. During this period, study 10–12 hours per day with full-length practice exams every 5 days.</div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-callout">
+                  <i class="material-icons-outlined">school</i>
+                  <div><div class="dp-callout-title">AUA's Integrated Curriculum</div><div class="dp-callout-text">AUA uses a systems-based curriculum that integrates basic science with clinical reasoning from Day 1. Students engage in clinical skills labs, standardized patient encounters, and early hospital exposure alongside their foundational science coursework.</div></div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(2)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Application Journey</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> Learn About AUA</button>
+               <button class="dp-nav-btn next" onclick="openPage(4)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Clinical Rotations →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 4: CLINICAL ROTATIONS ===== -->
+   <div id="page-4" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 5 of 7</div><div class="dp-nav-stage-title">Clinical Rotations</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(4)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-4"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div><div class="dp-sidebar-section-label">All Stages</div><div class="dp-stage-nav" id="snav-4"></div></div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">schedule</i><div><div class="dp-qf-val">60–80 hrs</div><div class="dp-qf-lbl">Per week in hospital</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">medical_services</i><div><div class="dp-qf-val">7</div><div class="dp-qf-lbl">Core clinical rotations</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">people</i><div><div class="dp-qf-val">500+</div><div class="dp-qf-lbl">Patient encounters</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"Rotations will surprise you. The specialty you thought you'd love might disappoint, and something unexpected might light you up. Keep an open mind and write down what energizes you vs. drains you after every shift."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">5</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">medical_services</i> Stage 5 — Medical School Years 3–4</div>
+                  <h1 class="dp-hero-title">Clinical Rotations</h1>
+                  <p class="dp-hero-subtitle">The electrifying transition from classroom to bedside. You'll rotate through 7 core specialties, see hundreds of real patients, and discover which branch of medicine calls your name.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">Internal Medicine</span><span class="dp-hero-tag">Surgery</span><span class="dp-hero-tag">Pediatrics</span><span class="dp-hero-tag">Psychiatry</span><span class="dp-hero-tag">USMLE Step 2</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Key Statistics</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">schedule</i></div><div class="dp-stat-num">60–80</div><div class="dp-stat-lbl">Hours per week in clinical settings</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">medical_services</i></div><div class="dp-stat-num">7</div><div class="dp-stat-lbl">Core specialty rotations completed</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">people</i></div><div class="dp-stat-num">500+</div><div class="dp-stat-lbl">Patient encounters during rotations</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">verified</i></div><div class="dp-stat-num">95%</div><div class="dp-stat-lbl">AUA Step 2 CK first-attempt pass rate</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">local_hospital</i> Core Rotations</div>
+                  <div class="dp-info-grid">
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">monitor_heart</i></div><div class="dp-info-card-title">Internal Medicine (8 weeks)</div><div class="dp-info-card-text">The backbone of clinical medicine. You'll manage complex inpatients, write daily notes, present on rounds, and learn the core diagnostic framework used across all specialties.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">healing</i></div><div class="dp-info-card-title">Surgery (8 weeks)</div><div class="dp-info-card-text">Early mornings, long cases, and learning the operating room environment. You'll scrub into procedures, manage surgical patients pre/post-op, and experience the intensity of trauma.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">child_care</i></div><div class="dp-info-card-title">Pediatrics (6 weeks)</div><div class="dp-info-card-text">Caring for patients from newborns to teens. Developmental milestones, pediatric dosing, and communicating with parents are unique skills developed on this rotation.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">pregnant_woman</i></div><div class="dp-info-card-title">OB/GYN (6 weeks)</div><div class="dp-info-card-text">Deliver babies, assist in C-sections, manage high-risk pregnancies, and provide gynecologic care. One of the most emotionally powerful rotations students experience.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">psychology</i></div><div class="dp-info-card-title">Psychiatry (4–6 weeks)</div><div class="dp-info-card-text">Evaluating and treating mental illness challenges students to think beyond the physical body. Explores the intersection of biology, psychology, and social determinants of health.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">elderly</i></div><div class="dp-info-card-title">Family Medicine (4–6 weeks)</div><div class="dp-info-card-text">Longitudinal care across the lifespan — from preventive health to chronic disease management. One of the most holistic and humanistic rotations in the curriculum.</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">tips_and_updates</i> Succeeding on Rotations</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">alarm</i></div><div><div class="dp-check-title">Arrive early, stay late</div><div class="dp-check-desc">The single most reliable way to impress attendings and residents. Showing initiative and enthusiasm — not just competence — defines shelf exam evaluations.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">book</i></div><div><div class="dp-check-title">Use UpToDate and Case Files daily</div><div class="dp-check-desc">Look up every patient's diagnosis after rounds using UpToDate. Case Files series for each rotation prepares you for shelf exams in under 4 weeks of daily reading.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">record_voice_over</i></div><div><div class="dp-check-title">Master the oral presentation</div><div class="dp-check-desc">The SOAP note and bedside presentation is the currency of clinical rotations. Practice the one-minute patient summary format daily — it's what residents judge you on.</div></div></div>
+                  </div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(3)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Preclinical Training</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> AUA Clinical Programs</button>
+               <button class="dp-nav-btn next" onclick="openPage(5)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Residency Training →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 5: RESIDENCY TRAINING ===== -->
+   <div id="page-5" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 6 of 7</div><div class="dp-nav-stage-title">Residency Training</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(5)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-5"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div><div class="dp-sidebar-section-label">All Stages</div><div class="dp-stage-nav" id="snav-5"></div></div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">schedule</i><div><div class="dp-qf-val">80 hrs/wk</div><div class="dp-qf-lbl">Max ACGME duty hours</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">attach_money</i><div><div class="dp-qf-val">$60–70K</div><div class="dp-qf-lbl">Average annual resident salary</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">medical_services</i><div><div class="dp-qf-val">10,000+</div><div class="dp-qf-lbl">Clinical hours over residency</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"Residency will test you in ways medical school never did — not your knowledge, but your character. Find one attending each year who believes in you. Their mentorship will outlast the exhaustion."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">6</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">work</i> Stage 6 — 3 to 7 Years</div>
+                  <h1 class="dp-hero-title">Residency Training</h1>
+                  <p class="dp-hero-subtitle">Where you truly become a physician. Residency is immersive, exhausting, and transformative — thousands of hours of supervised specialty practice that turn a medical student into an independent doctor.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">NRMP Match</span><span class="dp-hero-tag">Specialty Training</span><span class="dp-hero-tag">ACGME</span><span class="dp-hero-tag">Board Exams</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Key Statistics</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">schedule</i></div><div class="dp-stat-num">80 hrs</div><div class="dp-stat-lbl">Max weekly duty hours (ACGME rules)</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">attach_money</i></div><div class="dp-stat-num">$65K</div><div class="dp-stat-lbl">Average annual resident salary</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">verified</i></div><div class="dp-stat-num">93%</div><div class="dp-stat-lbl">Match rate for U.S. MD seniors</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">people</i></div><div class="dp-stat-num">10,000+</div><div class="dp-stat-lbl">Clinical hours completed</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">medical_services</i> Residency Lengths by Specialty</div>
+                  <div class="dp-bars">
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Family Medicine / Internal Medicine / Pediatrics</span><span class="dp-bar-val">3 years</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:43%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Emergency Medicine</span><span class="dp-bar-val">3–4 years</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:54%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">OB/GYN / Psychiatry / Anesthesiology</span><span class="dp-bar-val">4 years</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:57%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">General Surgery</span><span class="dp-bar-val">5 years</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:71%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Neurosurgery</span><span class="dp-bar-val">7 years</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:100%"></div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">timeline</i> The Match Process</div>
+                  <div class="dp-milestones">
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Sep</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">ERAS Application Opens</div><div class="dp-milestone-desc">Submit your residency application through ERAS (Electronic Residency Application Service). Include your CV, USMLE transcripts, personal statement, and letters from clinical supervisors.</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Oct–Jan</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Residency Interviews</div><div class="dp-milestone-desc">Programs extend interview invitations based on your Step scores, grades, research, and recommendations. Attend 10–20 interviews and build your rank order list (ROL) carefully.</div></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Feb</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Submit Rank Order List</div><div class="dp-milestone-desc">Rank programs in your true preference order — not based on prestige, but where you'd actually thrive. The algorithm favors applicant preferences over program preferences.</div><span class="dp-milestone-badge">Critical Step</span></div></div>
+                     <div class="dp-milestone"><div class="dp-milestone-spine"><div class="dp-milestone-dot">Mar</div><div class="dp-milestone-line"></div></div><div class="dp-milestone-content"><div class="dp-milestone-title">Match Day</div><div class="dp-milestone-desc">The third Friday of March — the most emotional day of medical training. You open an envelope (or email) to discover where you'll spend the next 3–7 years of your life.</div><span class="dp-milestone-badge">Match Day</span></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-callout">
+                  <i class="material-icons-outlined">star</i>
+                  <div><div class="dp-callout-title">AUA's Match Track Record</div><div class="dp-callout-text">AUA graduates have successfully matched into residency programs across the United States and Canada, including competitive specialties like internal medicine, surgery, and psychiatry. AUA's dedicated residency placement office supports students throughout the entire match process.</div></div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(4)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Clinical Rotations</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> AUA Residency Outcomes</button>
+               <button class="dp-nav-btn next" onclick="openPage(6)"><div><div class="dp-nav-btn-sub">Next Stage</div><div class="dp-nav-btn-main">Practicing Physician →</div></div><i class="material-icons-outlined">arrow_forward</i></button>
+            </div>
+         </main>
+      </div>
+   </div>
+
+   <!-- ===== PAGE 6: PRACTICING PHYSICIAN ===== -->
+   <div id="page-6" class="detail-page">
+      <nav class="dp-nav">
+         <div class="dp-nav-left">
+            <img src="https://go.auamed.org/l/1085792/2025-01-24/33rrj1/1085792/1737708531RZ18FoZA/AUALogo.png" alt="AUA" class="dp-logo"/>
+            <div class="dp-nav-divider"></div>
+            <div><div class="dp-nav-stage-label">Stage 7 of 7</div><div class="dp-nav-stage-title">Practicing Physician</div></div>
+         </div>
+         <button class="dp-back-btn" onclick="closePage(6)"><i class="material-icons-outlined">arrow_back</i> Back to Journey</button>
+      </nav>
+      <div class="dp-progress-bar" id="prog-6"></div>
+      <div class="dp-body">
+         <aside class="dp-sidebar">
+            <div><div class="dp-sidebar-section-label">All Stages</div><div class="dp-stage-nav" id="snav-6"></div></div>
+            <div>
+               <div class="dp-sidebar-section-label">Quick Facts</div>
+               <div class="dp-quick-facts">
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">attach_money</i><div><div class="dp-qf-val">$200K+</div><div class="dp-qf-lbl">Median physician salary</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">favorite</i><div><div class="dp-qf-val">85%</div><div class="dp-qf-lbl">Physician job satisfaction</div></div></div>
+                  <div class="dp-qf-item"><i class="material-icons-outlined dp-qf-icon">school</i><div><div class="dp-qf-val">50 hrs/yr</div><div class="dp-qf-lbl">CME hours required</div></div></div>
+               </div>
+            </div>
+            <div class="dp-chen-card">
+               <div class="dp-chen-header"><div class="dp-chen-avatar"><i class="material-icons-outlined">local_hospital</i></div><div><div class="dp-chen-name">Dr. Alex Chen</div><div class="dp-chen-role">Medical Advisor</div></div></div>
+               <p class="dp-chen-tip">"The day you sign your first prescription as an attending, everything clicks. Every all-nighter, every exam, every rejection letter — it was all worth it. This is what you were made for."</p>
+            </div>
+         </aside>
+         <main class="dp-main">
+            <div class="dp-hero">
+               <div class="dp-hero-bg-num">7</div>
+               <div class="dp-hero-inner">
+                  <div class="dp-hero-eyebrow"><i class="material-icons-outlined" style="font-size:14px">favorite</i> Stage 7 — Career & Lifetime</div>
+                  <h1 class="dp-hero-title">Practicing Physician</h1>
+                  <p class="dp-hero-subtitle">The destination. Board-certified and fully licensed, you'll spend your career diagnosing, treating, mentoring the next generation, and continuously learning in one of the most meaningful professions in the world.</p>
+                  <div class="dp-hero-tags"><span class="dp-hero-tag">Board Certified</span><span class="dp-hero-tag">CME</span><span class="dp-hero-tag">Independent Practice</span><span class="dp-hero-tag">Mentorship</span></div>
+               </div>
+            </div>
+            <div class="dp-content">
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">bar_chart</i> Career Highlights</div>
+                  <div class="dp-stats-row">
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">attach_money</i></div><div class="dp-stat-num">$200K+</div><div class="dp-stat-lbl">Median physician salary (U.S.)</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">people</i></div><div class="dp-stat-num">2,000+</div><div class="dp-stat-lbl">Patients treated annually</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">favorite</i></div><div class="dp-stat-num">85%</div><div class="dp-stat-lbl">Physicians report high job satisfaction</div></div>
+                     <div class="dp-stat-card"><div class="dp-stat-icon-wrap"><i class="material-icons-outlined">school</i></div><div class="dp-stat-num">50 hrs</div><div class="dp-stat-lbl">CME hours required annually</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">work</i> Practice Settings</div>
+                  <div class="dp-info-grid">
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">domain</i></div><div class="dp-info-card-title">Private Practice</div><div class="dp-info-card-text">Maximum autonomy and earning potential. Solo or group practices allow physicians to build long-term patient relationships and control their schedule and environment.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">local_hospital</i></div><div class="dp-info-card-title">Hospital / Health System</div><div class="dp-info-card-text">Employed physician model with institutional support, call schedules, and access to cutting-edge technology. Growing trend — now the majority of physician employment.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">school</i></div><div class="dp-info-card-title">Academic Medicine</div><div class="dp-info-card-text">Combining patient care with research and teaching at a university medical center. Requires additional fellowship training but offers intellectual richness and legacy building.</div></div>
+                     <div class="dp-info-card"><div class="dp-info-card-icon"><i class="material-icons-outlined">public</i></div><div class="dp-info-card-title">Public Health & Global Medicine</div><div class="dp-info-card-text">Work with governments, NGOs, or the WHO to address population health challenges. International opportunities offer unique perspectives on disease at scale.</div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">attach_money</i> Salary by Specialty</div>
+                  <div class="dp-bars">
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Neurosurgery / Orthopedic Surgery</span><span class="dp-bar-val">$600K–$800K+</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:100%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Cardiology / Gastroenterology</span><span class="dp-bar-val">$400K–$550K</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:72%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Anesthesiology / Radiology</span><span class="dp-bar-val">$350K–$450K</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:58%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">General Surgery / Emergency Medicine</span><span class="dp-bar-val">$300K–$400K</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:50%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Internal Medicine / Family Medicine</span><span class="dp-bar-val">$220K–$280K</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:37%"></div></div></div>
+                     <div class="dp-bar-item"><div class="dp-bar-header"><span class="dp-bar-label">Psychiatry / Pediatrics</span><span class="dp-bar-val">$200K–$250K</span></div><div class="dp-bar-track"><div class="dp-bar-fill" style="width:32%"></div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-section">
+                  <div class="dp-section-title"><i class="material-icons-outlined">auto_stories</i> The Lifelong Journey of Learning</div>
+                  <div class="dp-checklist">
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">school</i></div><div><div class="dp-check-title">Continuing Medical Education (CME)</div><div class="dp-check-desc">Physicians complete 50+ CME hours annually through conferences, online modules, and journal reading. State licensing boards require CME for license renewal every 2–3 years.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">verified</i></div><div><div class="dp-check-title">Board Recertification</div><div class="dp-check-desc">Specialty board certificates require maintenance of certification (MOC) every 10 years. The process includes exams, peer reviews, and demonstrated quality improvement activities.</div></div></div>
+                     <div class="dp-check-item"><div class="dp-check-circle"><i class="material-icons-outlined">groups</i></div><div><div class="dp-check-title">Mentoring the Next Generation</div><div class="dp-check-desc">Experienced physicians mentor medical students and residents — completing the cycle that defines medicine as a self-renewing, community-driven profession.</div></div></div>
+                  </div>
+               </div>
+
+               <div class="dp-callout">
+                  <i class="material-icons-outlined">favorite</i>
+                  <div><div class="dp-callout-title">Your Journey Starts with One Step</div><div class="dp-callout-text">Every attending physician once sat where you are now — wondering if they had what it takes. The answer is built through action, not certainty. AUA has helped thousands of students take that first step toward becoming the physician they were meant to be.</div></div>
+               </div>
+            </div>
+            <div class="dp-page-nav">
+               <button class="dp-nav-btn prev" onclick="openPage(5)"><i class="material-icons-outlined">arrow_back</i><div><div class="dp-nav-btn-sub">Previous Stage</div><div class="dp-nav-btn-main">← Residency Training</div></div></button>
+               <button class="dp-nav-cta" onclick="window.open('https://www.auamed.org','_blank')"><i class="material-icons-outlined">school</i> Begin Your Journey at AUA</button>
+               <div></div>
+            </div>
+         </main>
+      </div>
+   </div>
+
    <!-- JavaScript -->
    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
    <script>
-      // Smooth scroll
-      function scrollToTimeline() {
-         document.getElementById('journey-timeline').scrollIntoView({ 
-            behavior: 'smooth' 
+      // ---- Stage data ----
+      const stages = JSON.parse(document.getElementById('stage-data').textContent);
+
+      // ---- Build progress bars & sidebar navs ----
+      function buildPageUI(activeIndex) {
+         const progEl = document.getElementById(`prog-${activeIndex}`);
+         const snavEl = document.getElementById(`snav-${activeIndex}`);
+
+         // Progress pills
+         progEl.innerHTML = '';
+         stages.forEach((s, i) => {
+            if (i > 0) {
+               const conn = document.createElement('div');
+               conn.className = 'dp-progress-connector' + (i <= activeIndex ? ' done' : '');
+               progEl.appendChild(conn);
+            }
+            const pill = document.createElement('button');
+            pill.className = 'dp-stage-pill' + (i === activeIndex ? ' active' : '');
+            pill.innerHTML = `<span class="pill-num">${i + 1}</span>${s.name}`;
+            pill.onclick = () => openPage(i);
+            progEl.appendChild(pill);
+         });
+
+         // Sidebar nav
+         snavEl.innerHTML = '';
+         stages.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'dp-stage-nav-item' + (i === activeIndex ? ' active' : '');
+            btn.innerHTML = `
+               <div class="dp-stage-nav-num">${i + 1}</div>
+               <div class="dp-stage-nav-text">
+                  <div class="dp-stage-nav-name">${s.name}</div>
+                  <div class="dp-stage-nav-dur">${s.dur}</div>
+               </div>`;
+            btn.onclick = () => openPage(i);
+            snavEl.appendChild(btn);
          });
       }
 
-      // Modal functionality
-      function openModal(index) {
-         const modal = document.getElementById(`modal-${index}`);
-         modal.classList.add('active');
+      // Pre-build all pages
+      for (let i = 0; i < 7; i++) buildPageUI(i);
+
+      // ---- Open / Close page ----
+      function openPage(index) {
+         // Close any open pages
+         document.querySelectorAll('.detail-page.active').forEach(p => {
+            p.classList.remove('active');
+         });
+         const page = document.getElementById(`page-${index}`);
+         page.classList.add('active');
+         page.scrollTop = 0;
+         // Scroll main content area to top too
+         const mainEl = page.querySelector('.dp-main');
+         if (mainEl) mainEl.scrollTop = 0;
          document.body.style.overflow = 'hidden';
       }
 
-      function closeModal(index) {
-         const modal = document.getElementById(`modal-${index}`);
-         modal.classList.remove('active');
-         document.body.style.overflow = 'auto';
-      }
-
-      // Close modal when clicking outside
-      document.querySelectorAll('.modal').forEach(modal => {
-         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-               modal.classList.remove('active');
-               document.body.style.overflow = 'auto';
-            }
-         });
-      });
-
-      // Avatar Guide
-      let currentTipIndex = 0;
-      const tips = [
-         "Welcome to your medical journey! I'm Dr. Alex Chen, and I'll be your guide through each stage of becoming a physician. Click any milestone to explore!",
-         "Starting as a prospective student? Shadow physicians, volunteer, and explore healthcare to confirm this is your calling.",
-         "Pre-med years are intense but rewarding. Focus on strong grades in sciences and prepare strategically for the MCAT.",
-         "The application process can feel overwhelming. Start early, craft an authentic personal statement, and prepare for interviews.",
-         "Medical school Years 1-2 are about building your foundation. Study smart, form study groups, and prioritize self-care.",
-         "Clinical rotations are transformative! You'll discover which specialties resonate with you. Stay curious!",
-         "Residency is where you truly become a doctor. The hours are long, but you're learning while caring for real patients.",
-         "Congratulations on becoming a practicing physician! Remember, medicine is lifelong learning."
-      ];
-
-      function toggleTooltip() {
-         const tooltip = document.getElementById('avatar-tooltip');
-         const badge = document.getElementById('notification-badge');
-         tooltip.classList.toggle('active');
-         if (tooltip.classList.contains('active')) {
-            badge.style.display = 'none';
-         }
-      }
-
-      function closeTooltip() {
-         document.getElementById('avatar-tooltip').classList.remove('active');
-      }
-
-      function nextTip() {
-         currentTipIndex = (currentTipIndex + 1) % tips.length;
-         updateTooltipMessage(tips[currentTipIndex]);
-      }
-
-      function updateTooltipMessage(message) {
-         const tooltipMessage = document.getElementById('tooltip-message');
-         tooltipMessage.style.opacity = '0';
+      function closePage(index) {
+         const page = document.getElementById(`page-${index}`);
+         page.style.animation = 'dpSlideOut 0.35s cubic-bezier(0.22,1,0.36,1) forwards';
          setTimeout(() => {
-            tooltipMessage.textContent = message;
-            tooltipMessage.style.opacity = '1';
-         }, 200);
+            page.classList.remove('active');
+            page.style.animation = '';
+            document.body.style.overflow = 'auto';
+         }, 320);
       }
 
-      // Initial welcome message
-      setTimeout(() => {
-         const tooltip = document.getElementById('avatar-tooltip');
-         tooltip.classList.add('active');
-         setTimeout(() => {
-            tooltip.classList.remove('active');
-         }, 8000);
-      }, 2000);
+      // Legacy alias for any onclick="openModal(N)" that survived
+      function openModal(i) { openPage(i); }
+      function closeModal(i) { closePage(i); }
 
-      // Zoom on scroll
-      $(document).ready(function() {
-         function handleImageZoom() {
-            $('.zoom-on-scroll').each(function() {
-               const imageTop = $(this).offset().top;
-               const imageBottom = imageTop + $(this).outerHeight();
-               const windowTop = $(window).scrollTop();
-               const windowBottom = windowTop + $(window).height();
-               
-               if (imageBottom > windowTop && imageTop < windowBottom) {
-                  $(this).addClass('in-view');
-               }
+      // Escape key
+      document.addEventListener('keydown', e => {
+         if (e.key === 'Escape') {
+            document.querySelectorAll('.detail-page.active').forEach(p => {
+               const idx = parseInt(p.id.replace('page-',''));
+               closePage(idx);
             });
          }
+      });
 
-         $(window).on('scroll', handleImageZoom);
-         handleImageZoom();
+      // ---- Smooth scroll ----
+      function scrollToTimeline() {
+         document.getElementById('journey-timeline').scrollIntoView({ behavior: 'smooth' });
+      }
 
-         // Tooltip transition
-         $('#tooltip-message').css('transition', 'opacity 0.3s ease');
+      // ---- Avatar Guide ----
+      let currentTipIndex = 0;
+      const tips = [
+         "Welcome! I'm Dr. Alex Chen. I'll guide you through each stage. Click any milestone card to explore a full detailed guide.",
+         "Starting as a prospective student? Shadow physicians, volunteer in clinics, and explore specialties to confirm medicine is your calling.",
+         "Pre-med years are intense. Focus on strong science grades, build clinical hours, and give yourself 6+ months to prepare for the MCAT.",
+         "The application process is a marathon. Start your personal statement in April, submit in June, and be strategic about which schools you apply to.",
+         "Medical school Years 1–2 are about mastery. Lean on Anki, UWorld, and study groups. Step 1 prep starts on Day 1 of med school.",
+         "Clinical rotations will transform your perspective on medicine. Keep a rotation journal — your experiences will shape your residency personal statement.",
+         "Residency is where you truly become a doctor. Find one great mentor each year. Their guidance will outlast the fatigue.",
+         "Congratulations, Attending! You've made it. Now it's your turn to light the way for the next generation of physicians."
+      ];
+      function toggleTooltip() {
+         const t = document.getElementById('avatar-tooltip');
+         const b = document.getElementById('notification-badge');
+         t.classList.toggle('active');
+         if (t.classList.contains('active')) b.style.display = 'none';
+      }
+      function closeTooltip() { document.getElementById('avatar-tooltip').classList.remove('active'); }
+      function nextTip() { currentTipIndex = (currentTipIndex + 1) % tips.length; updateMsg(tips[currentTipIndex]); }
+      function updateMsg(msg) {
+         const el = document.getElementById('tooltip-message');
+         el.style.opacity = '0';
+         setTimeout(() => { el.textContent = msg; el.style.opacity = '1'; }, 200);
+      }
+      setTimeout(() => {
+         const t = document.getElementById('avatar-tooltip');
+         t.classList.add('active');
+         setTimeout(() => t.classList.remove('active'), 8000);
+      }, 2000);
+
+      // ---- Scroll zoom ----
+      $(document).ready(function() {
+         function handleZoom() {
+            $('.zoom-on-scroll').each(function() {
+               const top = $(this).offset().top, bot = top + $(this).outerHeight();
+               const wTop = $(window).scrollTop(), wBot = wTop + $(window).height();
+               if (bot > wTop && top < wBot) $(this).addClass('in-view');
+            });
+         }
+         handleZoom();
+         $(window).on('scroll resize', handleZoom);
       });
    </script>
 </body>
